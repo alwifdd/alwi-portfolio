@@ -55,6 +55,9 @@ function formatExperienceType(type?: string) {
     case "part-time":
       return "Part-time";
 
+       case "contract":
+      return "Contract";
+
     case "internship":
       return "Internship";
 
@@ -76,8 +79,8 @@ function formatExperienceType(type?: string) {
     case "organization":
       return "Organization";
 
-    default:
-      return "Program";
+default:
+  return type || "Other";
   }
 }
 
