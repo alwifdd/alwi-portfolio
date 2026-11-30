@@ -20,7 +20,7 @@ export const socialLinks: SocialLink[] = [
   {
     id: 3,
     name: "Instagram",
-    url: "https://www.instagram.com/alwise._", 
+    url: "https://www.instagram.com/alwidjayaa", 
   },
   {
     id: 4,
