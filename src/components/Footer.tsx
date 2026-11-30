@@ -59,7 +59,7 @@ const Footer: React.FC = () => {
           ))}
         </div>
 
-        <p className={styles.creditsText}>Made by Moh Alwi Fuad 2025</p>
+        <p className={styles.creditsText}>Made by Moh Alwi Fuad 2024</p>
       </div>
     </footer>
   );
