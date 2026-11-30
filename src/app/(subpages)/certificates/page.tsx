@@ -44,7 +44,7 @@ const CertificatesPage = () => {
       <header className={styles.certificateHeader}>
         <Link href="/" className={styles.backLink}>
           <span className={styles.backArrow}>&larr;</span>
-          <span className={styles.backText}>Take me back home</span>
+          <span className={styles.backText}>Back to Portofolio</span>
         </Link>
       </header>
 
