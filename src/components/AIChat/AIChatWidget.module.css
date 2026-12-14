@@ -145,17 +145,25 @@
    FLOATING HOVER
 ========================= */
 
-.chatButton:hover .avatar {
-  transform: scale(1.06);
+/* Hover only on devices with a real pointer, so taps on mobile don't leave it stuck */
+@media (hover: hover) and (pointer: fine) {
+  .chatButton:hover .avatar {
+    transform: scale(1.06);
 
-  box-shadow: 0 10px 28px rgba(96, 165, 250, 0.3);
+    box-shadow: 0 10px 28px rgba(96, 165, 250, 0.3);
+  }
+
+  .chatButton:hover .avatar::before {
+    transform: scale(1.08);
+  }
+
+  .chatButton:hover .message {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-.chatButton:hover .avatar::before {
-  transform: scale(1.08);
-}
-
-.chatButton:hover .message {
+.chatButton:focus-visible .message {
   opacity: 1;
   transform: translateX(0);
 }
@@ -627,11 +635,7 @@
   }
 
   .message {
-    padding: 8px 11px;
-    font-size: 12px;
-
-    opacity: 1;
-    transform: translateX(0);
+    display: none;
   }
 
   .chatPanel {
