@@ -3,81 +3,121 @@
 .footerOuter {
   position: relative;
   width: 100%;
-  padding: 36px 20px 32px;
+  /* Generous clearance so centered Footer never collides with floating Alwi AI & Scroll-to-Top widgets */
+  padding: 40px 24px 52px;
 }
 
 .footerPortal {
   position: relative;
-  width: min(1240px, 100%);
+  width: min(1120px, 100%);
   margin: 0 auto;
-  border-radius: 36px;
+  border-radius: 34px;
   overflow: hidden;
   color: #ffffff;
-  border: 1px solid rgba(186, 230, 253, 0.38);
+  /* Rich, plain ("polos") Mediterranean summer sky blue inspired by Call Me By Your Name poster */
+  background: linear-gradient(
+    180deg,
+    #0059b3 0%,
+    #026fca 52%,
+    #1183de 100%
+  );
+  border: 1px solid rgba(186, 230, 253, 0.42);
   box-shadow:
-    0 30px 70px -18px rgba(8, 56, 118, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    0 28px 64px -18px rgba(0, 62, 134, 0.34),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.36);
   isolation: isolate;
+}
+
+@media (min-width: 1080px) {
+  .footerPortal {
+    /* Guaranteed >=105px side clearance on laptop/desktop screens for right-hand floating AI button */
+    width: min(1120px, calc(100% - 210px));
+  }
+}
+
+.cloudsCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .portalContent {
   position: relative;
   z-index: 2;
-  padding: clamp(44px, 6vw, 74px) clamp(24px, 5vw, 68px) 34px;
+  padding: clamp(44px, 5.4vw, 66px) clamp(24px, 4.8vw, 60px) 30px;
 }
 
 .topGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
-  gap: clamp(32px, 5vw, 64px);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.96fr);
+  gap: clamp(28px, 4.5vw, 56px);
   align-items: center;
+}
+
+.topGridSingle {
+  grid-template-columns: 1fr;
 }
 
 .ctaColumn {
-  max-width: 560px;
+  max-width: 540px;
 }
 
+/* Liquid Glass Eyebrow Pill */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   padding: 6px 14px;
   margin-bottom: 18px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.11) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 8px 20px -6px rgba(0, 42, 96, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
   font-family: var(--font-display), sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #f0f9ff;
+  color: #ffffff;
 }
 
 .pulseDot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--spark-yellow);
-  box-shadow: 0 0 0 3px rgba(255, 199, 0, 0.24);
+  background: #ffe135;
+  box-shadow: 0 0 0 3px rgba(255, 225, 53, 0.32);
 }
 
+/* Crisp Pure-White Poster Typography (clouds auto-blur behind this zone!) */
 .headline {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   color: #ffffff;
-  font-size: clamp(2.15rem, 4.3vw, 3.4rem);
+  font-size: clamp(2.1rem, 4.1vw, 3.25rem);
   font-weight: 800;
-  line-height: 1.07;
+  line-height: 1.09;
   letter-spacing: -0.045em;
+  text-shadow: 0 2px 18px rgba(0, 48, 108, 0.24);
 }
 
 .subtitle {
-  margin: 0 0 28px;
-  color: rgba(240, 249, 255, 0.9);
-  font-size: 1.04rem;
-  line-height: 1.7;
+  margin: 0 0 26px;
+  color: rgba(244, 250, 255, 0.95);
+  font-size: 1.02rem;
+  line-height: 1.68;
+  font-weight: 500;
+  text-shadow: 0 1px 12px rgba(0, 48, 108, 0.2);
 }
 
 .emailBar {
@@ -94,21 +134,22 @@
   padding: 13px 23px;
   border-radius: 999px;
   background: #ffffff;
-  color: var(--ink-900);
+  color: #004794;
+  border: 1px solid rgba(255, 255, 255, 0.95);
   font-family: var(--font-display), sans-serif;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   font-weight: 700;
-  box-shadow: 0 12px 28px -8px rgba(7, 35, 78, 0.26);
+  box-shadow: 0 14px 30px -8px rgba(0, 40, 92, 0.34);
   transition:
-    transform 0.28s var(--ease-out-expo),
-    box-shadow 0.28s var(--ease-out-expo),
-    color 0.22s ease;
+    transform 0.26s var(--ease-out-expo),
+    box-shadow 0.26s var(--ease-out-expo),
+    color 0.2s ease;
 }
 
 .emailPrimaryBtn:hover {
-  color: var(--electric-blue-deep);
+  color: #003572;
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px -8px rgba(7, 35, 78, 0.34);
+  box-shadow: 0 18px 36px -8px rgba(0, 36, 84, 0.44);
 }
 
 .primaryBtnArrow {
@@ -123,42 +164,65 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 13px 19px;
+  padding: 13px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.11) 100%
+  );
+  box-shadow:
+    0 10px 24px -8px rgba(0, 40, 92, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
   color: #ffffff;
   font-family: var(--font-display), sans-serif;
   font-size: 0.86rem;
-  font-weight: 600;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  font-weight: 700;
   cursor: pointer;
   transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s var(--ease-out-expo);
+    background 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s var(--ease-out-expo);
 }
 
 .copyBtn:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.48);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.65);
   transform: translateY(-1.5px);
 }
 
 .copyBtnCopied {
-  background: rgba(16, 185, 129, 0.78);
-  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(16, 185, 129, 0.86);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
 }
 
-/* Subtle Frosted Dock */
+/* =================================================
+   LIQUID GLASS CONTACT DOCK (Clouds refract & blur behind it!)
+================================================= */
 .glassDock {
   padding: 24px 26px;
-  border-radius: 26px;
-  background: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  border-radius: 28px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    0 22px 48px -14px rgba(0, 38, 88, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -172,139 +236,199 @@
 
 .groupLabel {
   font-family: var(--font-display), sans-serif;
-  font-size: 0.73rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(224, 242, 254, 0.86);
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 8px rgba(0, 42, 96, 0.22);
 }
 
 .socialPills {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 8px;
 }
 
 .socialPill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 15px;
+  padding: 9px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.13);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
   color: #ffffff;
   font-family: var(--font-display), sans-serif;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 40, 92, 0.18);
   transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s var(--ease-out-expo);
+    background 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s var(--ease-out-expo);
 }
 
 .socialPill:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.24);
-  border-color: rgba(255, 255, 255, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.62);
   transform: translateY(-2px);
 }
 
 .socialIcon {
   display: inline-flex;
   font-size: 0.94rem;
-  color: #dbeafe;
+  color: #ffffff;
 }
 
 .pillArrow {
   font-size: 0.84rem;
-  opacity: 0.72;
-  transition: transform 0.25s var(--ease-out-expo), opacity 0.25s ease;
+  color: rgba(255, 255, 255, 0.82);
+  transition: transform 0.25s var(--ease-out-expo), color 0.22s ease;
 }
 
 .socialPill:hover .pillArrow {
-  opacity: 1;
+  color: #ffffff;
   transform: translate(2px, -2px);
 }
 
 .quickNav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: 8px;
 }
 
-.quickNav a {
-  color: rgba(240, 249, 255, 0.88);
-  font-size: 0.89rem;
-  font-weight: 500;
-  transition: color 0.2s ease;
-}
-
-.quickNav a:hover {
+.quickNavPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-shadow: 0 1px 6px rgba(0, 40, 92, 0.18);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s var(--ease-out-expo);
+}
+
+.quickNavPill:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.56);
+  transform: translateY(-1px);
 }
 
 /* Bottom Bar */
 .bottomBar {
-  margin-top: 42px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  margin-top: 38px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 14px 24px;
 }
 
 .brandMeta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 10px 14px;
 }
 
 .monogram {
   font-family: var(--font-display), sans-serif;
-  font-size: 1.4rem;
+  font-size: 1.42rem;
   font-weight: 800;
   letter-spacing: -0.05em;
   color: #ffffff;
 }
 
 .monogramDot {
-  color: var(--spark-yellow);
+  color: #ffe135;
 }
 
 .creditsText {
-  font-size: 0.85rem;
-  color: rgba(240, 249, 255, 0.84);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: rgba(244, 250, 255, 0.94);
+  text-shadow: 0 1px 8px rgba(0, 42, 96, 0.2);
 }
 
 .locationBadge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.83rem;
-  color: rgba(240, 249, 255, 0.86);
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.locationBadge svg {
+  color: #ffe135;
+}
+
+@media (max-width: 1079px) {
+  .footerOuter {
+    /* Extra bottom clearance so floating AI avatar & scroll-to-top sit below the card when scrolled to bottom */
+    padding: 32px 18px 98px;
+  }
 }
 
 @media (max-width: 880px) {
   .topGrid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 26px;
+  }
+
+  .ctaColumn {
+    max-width: 100%;
   }
 }
 
 @media (max-width: 600px) {
   .footerOuter {
-    padding: 20px 12px 24px;
+    padding: 20px 14px 96px;
   }
 
   .footerPortal {
-    border-radius: 28px;
+    border-radius: 26px;
+  }
+
+  .portalContent {
+    padding: 32px 20px 24px;
   }
 
   .glassDock {
-    padding: 20px 18px;
+    padding: 18px 16px;
     border-radius: 22px;
   }
 
@@ -313,8 +437,14 @@
     width: 100%;
     justify-content: center;
   }
-}
 
+  .bottomBar {
+    margin-top: 28px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
 
 /* Mobile type scale */
 @media (max-width: 480px) {

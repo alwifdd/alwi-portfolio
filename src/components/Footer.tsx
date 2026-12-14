@@ -9,10 +9,12 @@ import {
   FaInstagram,
   FaLinkedinIn,
   FaMediumM,
+  FaWhatsapp,
+  FaYoutube,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { FiArrowUpRight, FiCheck, FiCopy, FiMapPin } from "react-icons/fi";
-import FluidBlueBackground from "./FluidBlueBackground";
+import InteractiveFooterClouds from "./InteractiveFooterClouds";
 import ScrollReveal from "./ScrollReveal";
 import type { SiteSettingsData, SocialLinkItem } from "@/sanity/lib/types";
 import { DEFAULT_SITE_SETTINGS } from "@/sanity/lib/portfolioData";
@@ -36,6 +38,10 @@ function getSocialIcon(platform: SocialLinkItem["platform"]) {
       return <FaMediumM />;
     case "twitter":
       return <FaXTwitter />;
+    case "whatsapp":
+      return <FaWhatsapp />;
+    case "youtube":
+      return <FaYoutube />;
     default:
       return <FaGlobe />;
   }
@@ -45,6 +51,10 @@ const Footer: React.FC<FooterProps> = ({
   settings = DEFAULT_SITE_SETTINGS,
 }) => {
   const [copied, setCopied] = useState(false);
+
+  if (settings.showFooterSection === false) {
+    return null;
+  }
 
   const handleCopyEmail = async () => {
     if (!settings.email) return;
@@ -57,16 +67,26 @@ const Footer: React.FC<FooterProps> = ({
     }
   };
 
+  const quickLinks = settings.footerQuickLinks ?? [];
+  const socialLinks = settings.socialLinks ?? [];
+  const hasRightDock = socialLinks.length > 0 || quickLinks.length > 0;
+  const emailButtonText =
+    settings.footerEmailButtonLabel?.trim() || settings.email;
+
   return (
     <footer id="contact" className={styles.footerOuter}>
       <ScrollReveal>
         <div className={styles.footerPortal}>
-          <FluidBlueBackground variant="footer" />
+          <InteractiveFooterClouds />
 
           <div className={styles.portalContent}>
-            <div className={styles.topGrid}>
-              {/* Left CTA Column */}
-              <div className={styles.ctaColumn}>
+            <div
+              className={`${styles.topGrid} ${
+                !hasRightDock ? styles.topGridSingle : ""
+              }`}
+            >
+              {/* Left CTA Column (tracked so clouds auto-blur smoothly behind white text) */}
+              <div className={styles.ctaColumn} data-cloud-text-zone="true">
                 {settings.contactEyebrow && (
                   <span className={styles.eyebrow}>
                     <span className={styles.pulseDot} />
@@ -74,9 +94,13 @@ const Footer: React.FC<FooterProps> = ({
                   </span>
                 )}
 
-                <h2 className={styles.headline}>{settings.footerHeadline}</h2>
+                {settings.footerHeadline && (
+                  <h2 className={styles.headline}>{settings.footerHeadline}</h2>
+                )}
 
-                <p className={styles.subtitle}>{settings.footerSubtitle}</p>
+                {settings.footerSubtitle && (
+                  <p className={styles.subtitle}>{settings.footerSubtitle}</p>
+                )}
 
                 {settings.email && (
                   <div className={styles.emailBar}>
@@ -85,83 +109,143 @@ const Footer: React.FC<FooterProps> = ({
                       className={styles.emailPrimaryBtn}
                     >
                       <FaEnvelope aria-hidden="true" />
-                      <span>{settings.email}</span>
+                      <span>{emailButtonText}</span>
                       <FiArrowUpRight
                         className={styles.primaryBtnArrow}
                         aria-hidden="true"
                       />
                     </a>
 
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      className={`${styles.copyBtn} ${
-                        copied ? styles.copyBtnCopied : ""
-                      }`}
-                      aria-label="Copy email address"
-                    >
-                      {copied ? <FiCheck /> : <FiCopy />}
-                      <span>{copied ? "Copied" : "Copy"}</span>
-                    </button>
+                    {settings.showCopyEmailButton !== false && (
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className={`${styles.copyBtn} ${
+                          copied ? styles.copyBtnCopied : ""
+                        }`}
+                        aria-label="Copy email address"
+                      >
+                        {copied ? <FiCheck /> : <FiCopy />}
+                        <span>
+                          {copied
+                            ? settings.copiedEmailLabel || "Copied"
+                            : settings.copyEmailLabel || "Copy"}
+                        </span>
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
 
-              {/* Right Frosted Glass Column */}
-              <div className={styles.glassDock}>
-                <div className={styles.linkGroup}>
-                  <span className={styles.groupLabel}>Connect</span>
-                  <div className={styles.socialPills}>
-                    {settings.socialLinks.map((link, index) => {
-                      const isMailto = link.url.startsWith("mailto:");
-                      return (
-                        <a
-                          key={link._key || `${link.platform}-${index}`}
-                          href={link.url}
-                          target={isMailto ? undefined : "_blank"}
-                          rel={isMailto ? undefined : "noopener noreferrer"}
-                          className={styles.socialPill}
-                          aria-label={link.label}
-                        >
-                          <span className={styles.socialIcon}>
-                            {getSocialIcon(link.platform)}
-                          </span>
-                          <span>{link.label}</span>
-                          <FiArrowUpRight className={styles.pillArrow} />
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
+              {/* Right High-Contrast Navy Glass Column */}
+              {hasRightDock && (
+                <div className={styles.glassDock}>
+                  {socialLinks.length > 0 && (
+                    <div className={styles.linkGroup}>
+                      {settings.footerConnectHeading && (
+                        <span className={styles.groupLabel}>
+                          {settings.footerConnectHeading}
+                        </span>
+                      )}
+                      <div className={styles.socialPills}>
+                        {socialLinks.map((link, index) => {
+                          const isMailto = link.url.startsWith("mailto:");
+                          return (
+                            <a
+                              key={link._key || `${link.platform}-${index}`}
+                              href={link.url}
+                              target={isMailto ? undefined : "_blank"}
+                              rel={
+                                isMailto ? undefined : "noopener noreferrer"
+                              }
+                              className={styles.socialPill}
+                              aria-label={link.label}
+                            >
+                              <span className={styles.socialIcon}>
+                                {getSocialIcon(link.platform)}
+                              </span>
+                              <span>{link.label}</span>
+                              <FiArrowUpRight className={styles.pillArrow} />
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
 
-                <div className={styles.linkGroup}>
-                  <span className={styles.groupLabel}>Quick Jump</span>
-                  <div className={styles.quickNav}>
-                    <Link href="/#selected-work">Selected Work</Link>
-                    <Link href="/projects">All Projects</Link>
-                    <Link href="/#skills">Toolkit</Link>
-                    <Link href="/#experience">Experience</Link>
-                    <Link href="/certificates">Certificates</Link>
-                  </div>
+                  {quickLinks.length > 0 && (
+                    <div className={styles.linkGroup}>
+                      {settings.footerQuickLinksHeading && (
+                        <span className={styles.groupLabel}>
+                          {settings.footerQuickLinksHeading}
+                        </span>
+                      )}
+                      <div className={styles.quickNav}>
+                        {quickLinks.map((item, idx) => {
+                          const isExternal =
+                            item.openInNewTab ||
+                            /^https?:\/\//i.test(item.href) ||
+                            item.href.startsWith("mailto:");
+                          const isCvEndpoint = item.href === "/cv";
+
+                          if (isExternal || isCvEndpoint) {
+                            return (
+                              <a
+                                key={item._key || `${item.href}-${idx}`}
+                                href={item.href}
+                                target={
+                                  item.openInNewTab ||
+                                  /^https?:\/\//i.test(item.href)
+                                    ? "_blank"
+                                    : undefined
+                                }
+                                rel={
+                                  item.openInNewTab ||
+                                  /^https?:\/\//i.test(item.href)
+                                    ? "noopener noreferrer"
+                                    : undefined
+                                }
+                                className={styles.quickNavPill}
+                              >
+                                {item.label}
+                              </a>
+                            );
+                          }
+
+                          return (
+                            <Link
+                              key={item._key || `${item.href}-${idx}`}
+                              href={item.href}
+                              className={styles.quickNavPill}
+                            >
+                              {item.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
+              )}
             </div>
 
             <div className={styles.bottomBar}>
               <div className={styles.brandMeta}>
                 <span className={styles.monogram}>
-                  {settings.logoText}
+                  {settings.logoText || "A"}
                   <span className={styles.monogramDot}>.</span>
                 </span>
-                <span className={styles.creditsText}>
-                  {settings.copyrightText}
-                </span>
+                {settings.copyrightText && (
+                  <span className={styles.creditsText}>
+                    {settings.copyrightText}
+                  </span>
+                )}
               </div>
 
               {settings.location && (
                 <span className={styles.locationBadge}>
                   <FiMapPin aria-hidden="true" />
-                  {settings.location}
+                  <span>{settings.location}</span>
                 </span>
               )}
             </div>

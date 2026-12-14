@@ -15,9 +15,19 @@ export interface SocialLinkItem {
     | "instagram"
     | "medium"
     | "twitter"
+    | "whatsapp"
+    | "youtube"
     | "website";
   label: string;
   url: string;
+  visible?: boolean;
+}
+
+export interface FooterQuickLinkItem {
+  _key?: string;
+  label: string;
+  href: string;
+  openInNewTab?: boolean;
   visible?: boolean;
 }
 
@@ -71,10 +81,18 @@ export interface SiteSettingsData {
   documentationHeading: string;
   documentationSubtitle: string;
 
+  showFooterSection: boolean;
   contactEyebrow: string;
   footerHeadline: string;
   footerSubtitle: string;
   email: string;
+  footerEmailButtonLabel?: string;
+  showCopyEmailButton: boolean;
+  copyEmailLabel: string;
+  copiedEmailLabel: string;
+  footerConnectHeading: string;
+  footerQuickLinksHeading: string;
+  footerQuickLinks: FooterQuickLinkItem[];
   location: string;
   socialLinks: SocialLinkItem[];
   copyrightText: string;

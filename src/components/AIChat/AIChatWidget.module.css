@@ -4,9 +4,12 @@
 
 .wrapper {
   position: fixed;
-  right: 24px;
-  bottom: 90px;
+  right: 26px;
+  bottom: 84px;
   z-index: 1000;
+  transition:
+    bottom 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* =========================
@@ -28,7 +31,12 @@
 
   cursor: pointer;
 
-  animation: floating 3.2s ease-in-out infinite;
+  animation: floating 3.8s ease-in-out infinite;
+}
+
+/* Calm, motionless compact button once user scrolls past Hero */
+.chatButtonCompact {
+  animation: none;
 }
 
 .chatButton:focus,
@@ -52,12 +60,17 @@
   border-radius: 50%;
 
   background: #bfe3ff;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
 
   box-shadow: 0 8px 22px rgba(96, 165, 250, 0.22);
 
   transition:
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease,
+    border-color 0.35s ease,
     transform 0.25s ease,
-    box-shadow 0.25s ease;
+    box-shadow 0.35s ease;
 }
 
 .avatar::before {
@@ -82,11 +95,66 @@
   filter: blur(3px);
 
   pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.25s ease;
 }
 
 .avatar img {
   object-fit: cover;
   border-radius: 50%;
+}
+
+.avatarWaveImg {
+  opacity: 1;
+  transition: opacity 0.32s ease;
+}
+
+.avatarCalmImg {
+  opacity: 0;
+  padding: 2px;
+  transition: opacity 0.32s ease;
+}
+
+.compactDot {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.28s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Compact calm state (matches ScrollToTopButton 50px desktop / 46px mobile) */
+.chatButtonCompact .avatar {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(14, 165, 233, 0.28);
+  box-shadow: 0 10px 24px -6px rgba(12, 53, 106, 0.16);
+}
+
+.chatButtonCompact .avatar::before {
+  opacity: 0;
+}
+
+.chatButtonCompact .avatarWaveImg {
+  opacity: 0;
+}
+
+.chatButtonCompact .avatarCalmImg {
+  opacity: 1;
+}
+
+.chatButtonCompact .compactDot {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* =========================
@@ -326,6 +394,30 @@
   transform: scale(1.05);
 }
 
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.resetButton {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.resetButton:hover:not(:disabled) {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+
 .messageLink {
   color: #007aff;
   text-decoration: underline;
@@ -422,7 +514,53 @@
 }
 
 .bubble p + p {
-  margin-top: 7px;
+  margin-top: 8px;
+}
+
+.bulletList {
+  margin: 6px 0 0;
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bulletList + p {
+  margin-top: 8px;
+}
+
+.followUpRow {
+  margin: 8px 0 4px 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.followUpChip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  background: rgba(240, 249, 255, 0.92);
+  color: #0369a1;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.18s ease;
+}
+
+.followUpChip:hover {
+  background: #e0f2fe;
+  border-color: rgba(2, 132, 199, 0.48);
+  transform: translateY(-1px);
+}
+
+.followUpChip:active {
+  transform: scale(0.97);
 }
 
 /* =========================
@@ -592,13 +730,18 @@
 
 @media (max-width: 768px) {
   .wrapper {
-    right: 18px;
-    bottom: 80px;
+    right: 22px;
+    bottom: 84px;
   }
 
   .avatar {
-    width: 80px;
-    height: 80px;
+    width: 76px;
+    height: 76px;
+  }
+
+  .chatButtonCompact .avatar {
+    width: 48px;
+    height: 48px;
   }
 
   .avatar::before {
@@ -621,13 +764,25 @@
 ========================= */
 @media (max-width: 480px) {
   .wrapper {
-    right: 24px;
-    bottom: 125px;
+    right: 18px;
+    bottom: 76px;
   }
 
   .avatar {
-    width: 68px;
-    height: 68px;
+    width: 62px;
+    height: 62px;
+  }
+
+  .chatButtonCompact .avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  .chatButtonCompact .compactDot {
+    width: 9px;
+    height: 9px;
+    right: 0;
+    bottom: 0;
   }
 
   .avatar::before {

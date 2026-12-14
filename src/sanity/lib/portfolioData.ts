@@ -18,6 +18,7 @@ import type {
   CertificateCollectionViewItem,
   DocumentationViewItem,
   EducationViewItem,
+  FooterQuickLinkItem,
   SiteSettingsData,
   SkillCategoryItem,
   SocialLinkItem,
@@ -58,6 +59,51 @@ const DEFAULT_SOCIAL_LINKS: SocialLinkItem[] = [
     platform: "instagram",
     label: "Instagram",
     url: "https://www.instagram.com/alwidjayaa",
+    visible: true,
+  },
+];
+
+const DEFAULT_FOOTER_QUICK_LINKS: FooterQuickLinkItem[] = [
+  {
+    _key: "ql-work",
+    label: "Selected Work",
+    href: "/#selected-work",
+    openInNewTab: false,
+    visible: true,
+  },
+  {
+    _key: "ql-projects",
+    label: "All Projects",
+    href: "/projects",
+    openInNewTab: false,
+    visible: true,
+  },
+  {
+    _key: "ql-skills",
+    label: "Toolkit",
+    href: "/#skills",
+    openInNewTab: false,
+    visible: true,
+  },
+  {
+    _key: "ql-experience",
+    label: "Experience",
+    href: "/#experience",
+    openInNewTab: false,
+    visible: true,
+  },
+  {
+    _key: "ql-certificates",
+    label: "Certificates",
+    href: "/certificates",
+    openInNewTab: false,
+    visible: true,
+  },
+  {
+    _key: "ql-cv",
+    label: "Download CV",
+    href: "/cv",
+    openInNewTab: false,
     visible: true,
   },
 ];
@@ -121,10 +167,18 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   documentationSubtitle:
     "Snapshots from speaking sessions, competitions, MC roles, and collaborative learning cohorts.",
 
+  showFooterSection: true,
   contactEyebrow: "Let's Connect",
   footerHeadline: "Let's Build Something Together",
   footerSubtitle: "Reach out and tell me about your idea, product, or team :D",
   email: "alwifdd@gmail.com",
+  footerEmailButtonLabel: "",
+  showCopyEmailButton: true,
+  copyEmailLabel: "Copy",
+  copiedEmailLabel: "Copied",
+  footerConnectHeading: "Connect",
+  footerQuickLinksHeading: "Quick Jump",
+  footerQuickLinks: DEFAULT_FOOTER_QUICK_LINKS,
   location: "Indonesia",
   socialLinks: DEFAULT_SOCIAL_LINKS,
   copyrightText: "Designed & Built by Moh Alwi Fuad",
@@ -314,6 +368,13 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsData> => {
       ? raw.socialLinks.filter((s) => s.visible !== false && Boolean(s.url))
       : [];
 
+    const hasConfiguredQuickLinks = Array.isArray(raw.footerQuickLinks);
+    const activeQuickLinks = hasConfiguredQuickLinks
+      ? raw.footerQuickLinks!.filter(
+          (q) => q.visible !== false && Boolean(q.label) && Boolean(q.href),
+        )
+      : DEFAULT_FOOTER_QUICK_LINKS;
+
     const sanityCvDownloadUrl = buildSanityCvDownloadUrl(
       raw.cvFileUrl,
       raw.cvFileName,
@@ -333,9 +394,13 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsData> => {
           ? raw.heroStats
           : DEFAULT_SITE_SETTINGS.heroStats,
       socialLinks:
-        activeSocials.length > 0
+        Array.isArray(raw.socialLinks)
           ? activeSocials
           : DEFAULT_SITE_SETTINGS.socialLinks,
+      footerQuickLinks:
+        hasConfiguredQuickLinks && raw.footerQuickLinks!.length > 0
+          ? activeQuickLinks
+          : DEFAULT_FOOTER_QUICK_LINKS,
     };
   } catch (error) {
     console.error("Failed to fetch siteSettings from Sanity:", error);

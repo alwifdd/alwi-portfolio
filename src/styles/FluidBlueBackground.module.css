@@ -21,9 +21,9 @@
 
 .footerVariant {
   background:
-    radial-gradient(ellipse 75% 65% at 18% 30%, rgba(125, 211, 252, 0.5) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 60% at 84% 72%, rgba(56, 189, 248, 0.45) 0%, transparent 65%),
-    linear-gradient(145deg, #073b82 0%, #0284c7 52%, #0ea5e9 100%);
+    radial-gradient(ellipse 75% 65% at 18% 30%, rgba(29, 101, 185, 0.38) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 60% at 84% 72%, rgba(14, 116, 214, 0.32) 0%, transparent 65%),
+    linear-gradient(145deg, #061939 0%, #0a2e62 55%, #0e4184 100%);
 }
 
 .fluidCanvas {
@@ -48,10 +48,9 @@
 .footerVariant .featherOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(14, 116, 214, 0.06) 0%,
-    rgba(12, 74, 138, 0.04) 50%,
-    rgba(7, 38, 84, 0.24) 100%
+  background: radial-gradient(
+    ellipse 58% 68% at 24% 48%,
+    rgba(8, 47, 104, 0.22) 0%,
+    rgba(8, 47, 104, 0) 75%
   );
 }
