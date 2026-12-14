@@ -2,33 +2,36 @@
 
 .scrollToTopBtn {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 60px;
-  height: 60px;
+  bottom: 24px;
+  right: 26px;
+  width: 50px;
+  height: 50px;
+  padding: 2.5px;
   border-radius: 50%;
   border: none;
   cursor: pointer;
-  z-index: 999;
+  z-index: 998;
 
-  /* Efek untuk muncul & hilang */
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px) scale(0.92);
   visibility: hidden;
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
-
-  /* Ini adalah lapisan luar yang akan diisi oleh progress gradient */
-  padding: 4px;
-  background-clip: content-box; /* Pastikan background hanya di dalam padding */
+  transition:
+    opacity 0.3s var(--ease-out-expo),
+    transform 0.3s var(--ease-out-expo),
+    visibility 0.3s ease;
+  box-shadow: 0 12px 28px -6px rgba(12, 53, 106, 0.18);
 }
 
 .scrollToTopBtn.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   visibility: visible;
 }
 
-/* Lingkaran dalam untuk efek liquid glass */
+.scrollToTopBtn:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
 .innerCircle {
   width: 100%;
   height: 100%;
@@ -36,16 +39,21 @@
   display: flex;
   justify-content: center;
   align-items: center;
-
-  /* Efek Liquid Glass */
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px); /* Untuk Safari */
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .arrowIcon {
-  font-size: 20px;
-  color: #333;
+  font-size: 1.15rem;
+  color: var(--electric-blue-deep);
+}
+
+@media (max-width: 480px) {
+  .scrollToTopBtn {
+    right: 18px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+  }
 }

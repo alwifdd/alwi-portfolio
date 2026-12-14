@@ -1,27 +1,29 @@
-// Lokasi: src/components/ScrollToTopButton.tsx
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { FiArrowUp } from "react-icons/fi";
 import styles from "../styles/ScrollToTopButton.module.css";
-import { FaArrowUp } from "react-icons/fa";
 
 const ScrollToTopButton = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  const handleScroll = () => {
-    if (window.scrollY > 300) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-    const scrollTop = window.scrollY;
-    const docHeight =
-      document.documentElement.scrollHeight -
-      document.documentElement.clientHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    setScrollProgress(progress);
-  };
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      setIsVisible(scrollTop > 380);
+
+      const docHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      setScrollProgress(Math.min(100, Math.max(0, progress)));
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -30,28 +32,19 @@ const ScrollToTopButton = () => {
     });
   };
 
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const progressStyle = {
-    background: `conic-gradient(
-      #007bff ${scrollProgress}%, 
-      transparent ${scrollProgress}%
-    )`,
-  };
-
   return (
     <button
+      type="button"
       className={`${styles.scrollToTopBtn} ${isVisible ? styles.visible : ""}`}
       onClick={scrollToTop}
-      style={progressStyle}
-      aria-label="Scroll to top"
+      style={{
+        background: `conic-gradient(var(--electric-blue) ${scrollProgress}%, rgba(14, 165, 233, 0.14) ${scrollProgress}%)`,
+      }}
+      aria-label="Scroll back to top"
     >
-      <div className={styles.innerCircle}>
-        <FaArrowUp className={styles.arrowIcon} />
-      </div>
+      <span className={styles.innerCircle}>
+        <FiArrowUp className={styles.arrowIcon} aria-hidden="true" />
+      </span>
     </button>
   );
 };

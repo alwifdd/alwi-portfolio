@@ -48,14 +48,14 @@ function formatMonthYear(date?: string) {
 }
 
 function formatExperienceType(type?: string) {
-  switch (type) {
+  switch (type?.toLowerCase()) {
     case "full-time":
       return "Full-time";
 
     case "part-time":
       return "Part-time";
 
-       case "contract":
+    case "contract":
       return "Contract";
 
     case "internship":
@@ -79,8 +79,8 @@ function formatExperienceType(type?: string) {
     case "organization":
       return "Organization";
 
-default:
-  return type || "Other";
+    default:
+      return type || "Other";
   }
 }
 
@@ -189,8 +189,11 @@ function getLocalFallback(): ExperienceViewModel[] {
 
 async function getExperiences(): Promise<ExperienceViewModel[]> {
   try {
-    const sanityExperiences =
-      await client.fetch<SanityExperience[]>(experiencesQuery);
+    const sanityExperiences = await client.fetch<SanityExperience[]>(
+      experiencesQuery,
+      {},
+      { next: { revalidate: 60 } },
+    );
 
     if (!sanityExperiences.length) {
       return getLocalFallback();
@@ -204,12 +207,26 @@ async function getExperiences(): Promise<ExperienceViewModel[]> {
   }
 }
 
-export default async function ExperienceSection() {
+interface ExperienceSectionProps {
+  heading?: string;
+  subtitle?: string;
+}
+
+export default async function ExperienceSection({
+  heading = "Experience",
+  subtitle = "A timeline of the places, programs, and roles that shaped how I work and learn.",
+}: ExperienceSectionProps) {
   const experiences = await getExperiences();
 
   if (!experiences.length) {
     return null;
   }
 
-  return <ExperienceSectionClient experiences={experiences} />;
+  return (
+    <ExperienceSectionClient
+      experiences={experiences}
+      heading={heading}
+      subtitle={subtitle}
+    />
+  );
 }

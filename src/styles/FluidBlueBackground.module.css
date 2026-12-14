@@ -1,0 +1,57 @@
+/* src/styles/FluidBlueBackground.module.css */
+
+.fluidWrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Pure-CSS static luminous sky fallback (also shown instantly before WebGL paints frame 1) */
+.heroVariant {
+  background:
+    radial-gradient(ellipse 75% 60% at 16% 22%, rgba(56, 189, 248, 0.24) 0%, transparent 64%),
+    radial-gradient(ellipse 68% 58% at 84% 26%, rgba(37, 99, 235, 0.16) 0%, transparent 66%),
+    radial-gradient(ellipse 60% 50% at 52% 76%, rgba(125, 211, 252, 0.2) 0%, transparent 68%),
+    linear-gradient(180deg, #eff7ff 0%, #f4f9ff 100%);
+}
+
+.footerVariant {
+  background:
+    radial-gradient(ellipse 75% 65% at 18% 30%, rgba(125, 211, 252, 0.5) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 60% at 84% 72%, rgba(56, 189, 248, 0.45) 0%, transparent 65%),
+    linear-gradient(145deg, #073b82 0%, #0284c7 52%, #0ea5e9 100%);
+}
+
+.fluidCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Seamless feathered handoff so sections never feel cut by a hard horizontal edge */
+.heroVariant .featherOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 249, 255, 0.08) 0%,
+    rgba(244, 249, 255, 0) 48%,
+    rgba(244, 249, 255, 0.62) 82%,
+    #f4f9ff 100%
+  );
+}
+
+.footerVariant .featherOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 116, 214, 0.06) 0%,
+    rgba(12, 74, 138, 0.04) 50%,
+    rgba(7, 38, 84, 0.24) 100%
+  );
+}

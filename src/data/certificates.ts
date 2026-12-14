@@ -1,301 +1,441 @@
 // src/data/certificates.ts
-// PASTE SELURUH KODE DI BAWAH INI KE DALAM FILE certificates.ts ANDA
 export interface CertificateItem {
   id: number;
   name: string;
   issuer: string;
+  collectionSlug: string;
   issueDate: string;
-  image: string; // Path ke gambar SERTIFIKAT FULL RESOLUSI
-  credentialUrl?: string; // Link kredensial online (opsional)
+  image: string;
+  credentialId?: string;
+  credentialUrl?: string;
+  skills?: string[];
+  featuredInStack?: boolean;
 }
 
+export interface LocalCertificateCollectionMeta {
+  slug: string;
+  title: string;
+  issuerLabel: string;
+  description: string;
+  providerLogo?: string;
+  accentColor: string;
+  issuerWebsite?: string;
+  order: number;
+}
+
+export const certificateCollectionsMeta: LocalCertificateCollectionMeta[] = [
+  {
+    slug: "dicoding",
+    title: "Dicoding Indonesia",
+    issuerLabel: "Official Tech Academy",
+    description:
+      "Full-Stack Web Development, JavaScript, Node.js, Git, and Software Engineering curriculum completed during DBS Foundation Coding Camp.",
+    providerLogo: "/images/companies/dicoding.png",
+    accentColor: "#0284C7",
+    issuerWebsite: "https://www.dicoding.com",
+    order: 1,
+  },
+  {
+    slug: "alibaba-cloud",
+    title: "Alibaba Cloud Academy",
+    issuerLabel: "Cloud & Infrastructure",
+    description:
+      "Alibaba Cloud Certified Associate (ACA) credential alongside specialized exams in ECS, VPC, Load Balancer, OSS, RDS, and MySQL.",
+    providerLogo: "/images/companies/alibaba.png",
+    accentColor: "#2563EB",
+    issuerWebsite: "https://edu.alibabacloud.com",
+    order: 2,
+  },
+  {
+    slug: "gunadarma-mku",
+    title: "Universitas Gunadarma (MKU & DGX)",
+    issuerLabel: "Academic & Research",
+    description:
+      "Academic recognition as an Advanced Practicum Assistant (NVIDIA DGX) and Focus Group Discussion Speaker on machine learning optimization.",
+    providerLogo: "/images/companies/praktikum.png",
+    accentColor: "#0EA5E9",
+    order: 3,
+  },
+  {
+    slug: "google-komdigi-tbi",
+    title: "Google Developer, Komdigi & TBI",
+    issuerLabel: "Programs & Microcredentials",
+    description:
+      "National digital talent microcredentials, APAC Google Developer Challenge participation, and professional business English certification.",
+    accentColor: "#06B6D4",
+    order: 4,
+  },
+  {
+    slug: "vocational-industry",
+    title: "Vocational & Industry Foundations",
+    issuerLabel: "Early Career & LSP",
+    description:
+      "LSP MikroTik network competency certification and early industry internship completion credentials.",
+    providerLogo: "/images/companies/yoisoweb-logo.png",
+    accentColor: "#3B82F6",
+    order: 5,
+  },
+];
+
 export const certificates: CertificateItem[] = [
-  // Contoh Sertifikat Dicoding (12 item)
+  // Dicoding Indonesia (11 certificates)
   {
-    id: 1, // Pastikan ID unik
-    name: "Graduate From Dicoding",
-    issuer: "Dicoding",
+    id: 1,
+    name: "DBS Foundation Coding Camp Graduate — Full-Stack Web Developer",
+    issuer: "Dicoding Indonesia",
+    collectionSlug: "dicoding",
     issueDate: "Jul 2025",
-    image: "/images/certificates/Graduate.png", // PASTIKAN FILE INI ADA di public/images/certificates/
-    // Jika tidak ada credentialUrl, hapus baris di bawah
-    // credentialUrl: "https://www.dicoding.com/certificates/98XWEL270XM3",
+    image: "/images/certificates/Graduate.png",
+    skills: ["Full-Stack Web", "Machine Learning Capstone"],
+    featuredInStack: true,
   },
   {
-    id: 2, // Pastikan ID unik
-    name: "ACA Cloud Certification",
-    issuer: "Alibaba Cloud", // UBAH: Lebih spesifik "Alibaba Cloud"
-    issueDate: "Nov 2024",
-    image: "/images/certificates/Alibaba.png", // PASTIKAN FILE INI ADA
-    credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=IACA01241100176713L",
+    id: 2,
+    name: "Intermediate Web Development",
+    issuer: "Dicoding Indonesia",
+    collectionSlug: "dicoding",
+    issueDate: "Jun 2025",
+    image: "/images/certificates/d8.png",
+    credentialId: "07Z6JK4O2XQR",
+    credentialUrl: "https://www.dicoding.com/certificates/07Z6JK4O2XQR",
+    skills: ["PWA", "Web APIs", "Accessibility"],
+    featuredInStack: true,
   },
   {
-    id: 3, // Pastikan ID unik
-    name: "English Biscom", // UBAH: Perbaiki typo Communication
-    issuer: "TBI Bandung",
-    issueDate: "Jul 2025",
-    image: "/images/certificates/english.png", // PASTIKAN FILE INI ADA (perhatikan huruf besar E)
-    // Jika tidak ada credentialUrl, hapus baris di bawah
-    // credentialUrl: "LINK_KOSONG", // Hapus jika tidak ada
+    id: 3,
+    name: "Back-End Development with JavaScript",
+    issuer: "Dicoding Indonesia",
+    collectionSlug: "dicoding",
+    issueDate: "May 2025",
+    image: "/images/certificates/d9.png",
+    credentialId: "EYX4GWK45ZDL",
+    credentialUrl: "https://www.dicoding.com/certificates/EYX4GWK45ZDL",
+    skills: ["Node.js", "REST API"],
+    featuredInStack: true,
   },
   {
-    id: 4, // Pastikan ID unik
-    name: "Asisten",
-    issuer: "Mata Kuliah Unggulan Gunadarma",
-    issueDate: "Dec 2024", // UBAH: Tambahkan spasi sebelum Dec
-    image: "/images/certificates/Asisten.png", // PASTIKAN FILE INI ADA (perhatikan huruf besar A)
-    // Jika tidak ada credentialUrl, hapus baris di bawah
+    id: 4,
+    name: "Fundamental Front-End Web Development",
+    issuer: "Dicoding Indonesia",
+    collectionSlug: "dicoding",
+    issueDate: "Apr 2025",
+    image: "/images/certificates/d7.png",
+    credentialId: "4EXGV2J7DXRL",
+    credentialUrl: "https://www.dicoding.com/certificates/4EXGV2J7DXRL",
+    skills: ["Web Components", "Async API"],
   },
   {
-    id: 5, // Pastikan ID unik
-    name: "Narasumber FGD", // UBAH: Perbaiki spasi setelah Jantung
-    issuer: "Mata Kuliah Unggulan Gunadarma",
-    issueDate: "Apr 2025", // UBAH: Tambahkan spasi sebelum Apr
-    image: "/images/certificates/narsum.png", // PASTIKAN FILE INI ADA (perhatikan huruf besar N)
-    // Jika tidak ada credentialUrl, hapus baris di bawah
+    id: 5,
+    name: "Build Front-End Web for Beginners",
+    issuer: "Dicoding Indonesia",
+    collectionSlug: "dicoding",
+    issueDate: "Mar 2025",
+    image: "/images/certificates/d6.png",
+    credentialId: "07Z63M5YYZQR",
+    credentialUrl: "https://www.dicoding.com/certificates/07Z63M5YYZQR",
+    skills: ["DOM Manipulation", "Web Storage"],
   },
   {
-    id: 6, // Pastikan ID unik
-    name: " Apac GDC 2025",
-    issuer: "Google Developer",
-    issueDate: "Jun 2025", // UBAH: Tambahkan spasi sebelum Aug
-    image: "/images/certificates/h2s.png",
-    // Jika tidak ada credentialUrl, hapus baris di bawah
+    id: 6,
+    name: "Basic JavaScript Programming",
+    issuer: "Dicoding Indonesia",
+    collectionSlug: "dicoding",
+    issueDate: "Mar 2025",
+    image: "/images/certificates/d5.png",
+    credentialId: "07Z63QED2ZQR",
+    credentialUrl: "https://www.dicoding.com/certificates/07Z63QED2ZQR",
+    skills: ["JavaScript", "ES6+"],
   },
   {
-    id: 7, // Pastikan ID unik
-    name: "Sertifikat Microcredential",
-    issuer: "Komdigi",
-    issueDate: "Aug 2024", // UBAH: Tambahkan spasi sebelum Aug
-    image: "/images/certificates/komdigi.png", // PASTIKAN FILE INI ADA (perhatikan huruf besar K)
-    // Jika tidak ada credentialUrl, hapus baris di bawah
+    id: 7,
+    name: "Basic Web Programming",
+    issuer: "Dicoding Indonesia",
+    collectionSlug: "dicoding",
+    issueDate: "Feb 2025",
+    image: "/images/certificates/d4.png",
+    credentialId: "NVP75NO3WXR0",
+    credentialUrl: "https://www.dicoding.com/certificates/NVP75NO3WXR0",
+    skills: ["HTML5", "CSS3", "Responsive Layout"],
   },
   {
     id: 8,
-    name: "Basic Programming",
-    issuer: "Dicoding",
+    name: "Basic Git and GitHub",
+    issuer: "Dicoding Indonesia",
+    collectionSlug: "dicoding",
     issueDate: "Feb 2025",
-    image: "/images/certificates/d1.png",
-    credentialUrl: "https://www.dicoding.com/certificates/JMZVE3D73PN9",
+    image: "/images/certificates/d3.png",
+    credentialId: "53XEDOY3VPRN",
+    credentialUrl: "https://www.dicoding.com/certificates/53XEDOY3VPRN",
+    skills: ["Git", "GitHub"],
   },
   {
     id: 9,
-    name: "Programming Logic",
-    issuer: "Dicoding",
+    name: "Programming Logic 101",
+    issuer: "Dicoding Indonesia",
+    collectionSlug: "dicoding",
     issueDate: "Feb 2025",
-    image: "/images/certificates/d3.png",
+    image: "/images/certificates/d2.png",
+    credentialId: "98XWEL270XM3",
     credentialUrl: "https://www.dicoding.com/certificates/98XWEL270XM3",
+    skills: ["Programming Logic"],
   },
   {
     id: 10,
-    name: "Basic Git and Github",
-    issuer: "Dicoding",
+    name: "Basic Programming for Software Developers",
+    issuer: "Dicoding Indonesia",
+    collectionSlug: "dicoding",
     issueDate: "Feb 2025",
-    image: "/images/certificates/d3.png",
-    credentialUrl: "https://www.dicoding.com/certificates/53XEDOY3VPRN",
+    image: "/images/certificates/d1.png",
+    credentialId: "JMZVE3D73PN9",
+    credentialUrl: "https://www.dicoding.com/certificates/JMZVE3D73PN9",
+    skills: ["Software Fundamentals"],
   },
-
   {
     id: 11,
-    name: "Basic Web Programming",
-    issuer: "Dicoding",
-    issueDate: "Feb 2025",
-    image: "/images/certificates/d4.png",
-    credentialUrl: "https://www.dicoding.com/certificates/NVP75NO3WXR0",
+    name: "Financial Literacy 101",
+    issuer: "Dicoding Indonesia",
+    collectionSlug: "dicoding",
+    issueDate: "Apr 2025",
+    image: "/images/certificates/d10.png",
+    credentialId: "1OP82OJJVPQK",
+    credentialUrl: "https://www.dicoding.com/certificates/1OP82OJJVPQK",
   },
+
+  // Alibaba Cloud Academy (14 certificates)
   {
     id: 12,
-    name: "Basic JavaScript",
-    issuer: "Dicoding",
-    issueDate: "Mar 2025",
-    image: "/images/certificates/d5.png",
-    credentialUrl: "https://www.dicoding.com/certificates/07Z63QED2ZQR",
+    name: "Alibaba Cloud Certified Associate (ACA) — Cloud Computing",
+    issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
+    issueDate: "Nov 2024",
+    image: "/images/certificates/Alibaba.png",
+    credentialId: "IACA01241100176713L",
+    credentialUrl:
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=IACA01241100176713L",
+    skills: ["Cloud Architecture", "ECS", "OSS", "RDS", "VPC"],
+    featuredInStack: true,
   },
   {
     id: 13,
-    name: "Build Front-End Web",
-    issuer: "Dicoding",
-    issueDate: "Mar 2025",
-    image: "/images/certificates/d6.png",
-    credentialUrl: "https://www.dicoding.com/certificates/07Z63M5YYZQR",
+    name: "Handle Large Traffic with Load Balancer (Exam)",
+    issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
+    issueDate: "Sep 2024",
+    image: "/images/certificates/hlc.jpg",
+    credentialId: "ACFC06240900146770",
+    credentialUrl:
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC06240900146770",
+    featuredInStack: true,
   },
-
-  // Contoh Sertifikat Alibaba Cloud (11 item)
   {
     id: 14,
-    name: "	Fundamental Front-End Web",
-    issuer: "Dicoding",
-    issueDate: "Apr 2025",
-    image: "/images/certificates/d7.png",
-    credentialUrl: "https://www.dicoding.com/certificates/4EXGV2J7DXRL",
+    name: "Internetworking with VPC (Exam)",
+    issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
+    issueDate: "Sep 2024",
+    image: "/images/certificates/vpc.jpg",
+    credentialId: "ACFC20240900136780",
+    credentialUrl:
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC20240900136780",
+    featuredInStack: true,
   },
   {
     id: 15,
-    name: "Intermediate Web Development",
-    issuer: "Dicoding",
-    issueDate: "Jun 2025",
-    image: "/images/certificates/d8.png",
-    credentialUrl: "https://www.dicoding.com/certificates/07Z6JK4O2XQR",
+    name: "Alibaba Cloud Network Solution (Exam)",
+    issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
+    issueDate: "Sep 2024",
+    image: "/images/certificates/acn.jpg",
+    credentialId: "ACFC51240900136767",
+    credentialUrl:
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC51240900136767",
   },
   {
     id: 16,
-    name: "Back-End With JavaScript",
-    issuer: "Dicoding",
-    issueDate: "May 2025",
-    image: "/images/certificates/d9.png",
-    credentialUrl: "https://www.dicoding.com/certificates/EYX4GWK45ZDL",
+    name: "Network Series Courses",
+    issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
+    issueDate: "Sep 2024",
+    image: "/images/certificates/network.jpg",
+    credentialId: "ACFW237240900136763",
+    credentialUrl:
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW237240900136763",
   },
   {
     id: 17,
-    name: "Financial Literacy 101",
-    issuer: "Dicoding",
-    issueDate: "Apr 2025",
-    image: "/images/certificates/d10.png",
-    credentialUrl: "https://www.dicoding.com/certificates/1OP82OJJVPQK",
+    name: "Operate and Manage a Relational Database on the Cloud (Exam)",
+    issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
+    issueDate: "Sep 2024",
+    image: "/images/certificates/omr.jpg",
+    credentialId: "ACFC04240900136725",
+    credentialUrl:
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC04240900136725",
   },
   {
     id: 18,
-    name: "Operate and Manage a Cloud Server（Exam)",
+    name: "Manage and Operate MySQL Database",
     issuer: "Alibaba Cloud",
-    issueDate: "Aug 2024",
-    image: "/images/certificates/cloudserver.jpg",
-    credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC03240800132621",
-  },
-  {
-    id: 19,
-    name: "Using ECS to Construct a Dynamic Website (exam)",
-    issuer: "Alibaba Cloud",
-    issueDate: "Aug 2024",
-    image: "/images/certificates/ecsweb.png",
-    credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW125202410300002349",
-  },
-  {
-    id: 20,
-    name: "Operate and Manage Object Storage on the Cloud（Exam）",
-    issuer: "Alibaba Cloud",
-    issueDate: "Agu 2024",
-    image: "/images/certificates/objectstorage.jpg",
-    credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC05240800134378",
-  },
-  {
-    id: 21,
-    name: "Using OSS to Publish a Static Website (Free Exam)",
-    issuer: "Alibaba Cloud",
-    issueDate: "Aug 2024",
-    image: "/images/certificates/oss.jpg",
-    credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW240240800134379",
-  },
-  {
-    id: 22,
-    name: "MySQL for Beginners - Basic Queries (Free Exam)",
-    issuer: "Alibaba Cloud",
-    issueDate: "Aug 2024",
-    image: "/images/certificates/alisql.jpg",
-    credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW239240800134380",
-  },
-  {
-    id: 23,
-    name: "Manage and Operate MySQL Database (Free Exam)",
-    issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
     issueDate: "Sep 2024",
     image: "/images/certificates/mom.jpg",
+    credentialId: "ACFW238240900136722",
     credentialUrl:
       "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW238240900136722",
   },
   {
-    id: 24,
-    name: "Operate and Manage a Relational Database on the Cloud（Exam）",
+    id: 19,
+    name: "Process Images in OSS by Using IMG",
     issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
     issueDate: "Sep 2024",
-    image: "/images/certificates/omr.jpg",
+    image: "/images/certificates/pio.png",
+    credentialId: "ACFW336241000165583",
     credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC04240900136725",
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW336241000165583",
   },
-
   {
-    id: 25,
-    name: "Network Series Courses (Free Exam)",
+    id: 20,
+    name: "OSS Fundamentals",
     issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
     issueDate: "Sep 2024",
-    image: "/images/certificates/network.jpg",
+    image: "/images/certificates/ossfund.png",
+    credentialId: "ACFW266241000165589",
+    credentialUrl:
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW266241000165589",
+  },
+  {
+    id: 21,
+    name: "Operate and Manage a Cloud Server (Exam)",
+    issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
+    issueDate: "Aug 2024",
+    image: "/images/certificates/cloudserver.jpg",
+    credentialId: "ACFC03240800132621",
+    credentialUrl:
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC03240800132621",
+  },
+  {
+    id: 22,
+    name: "Using ECS to Construct a Dynamic Website (Exam)",
+    issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
+    issueDate: "Aug 2024",
+    image: "/images/certificates/ecsweb.png",
+    credentialId: "ACFW125202410300002349",
+    credentialUrl:
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW125202410300002349",
+  },
+  {
+    id: 23,
+    name: "Operate and Manage Object Storage on the Cloud (Exam)",
+    issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
+    issueDate: "Aug 2024",
+    image: "/images/certificates/objectstorage.jpg",
+    credentialId: "ACFC05240800134378",
     credentialUrl:
       "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC05240800134378",
   },
   {
-    id: 26,
-    name: "Alibaba Cloud Network Solution (Exam)",
+    id: 24,
+    name: "Using OSS to Publish a Static Website",
     issuer: "Alibaba Cloud",
-    issueDate: "Sep 2024",
-    image: "/images/certificates/acn.jpg",
+    collectionSlug: "alibaba-cloud",
+    issueDate: "Aug 2024",
+    image: "/images/certificates/oss.jpg",
+    credentialId: "ACFW240240800134379",
     credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC51240900136767",
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW240240800134379",
+  },
+  {
+    id: 25,
+    name: "MySQL for Beginners — Basic Queries",
+    issuer: "Alibaba Cloud",
+    collectionSlug: "alibaba-cloud",
+    issueDate: "Aug 2024",
+    image: "/images/certificates/alisql.jpg",
+    credentialId: "ACFW239240800134380",
+    credentialUrl:
+      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW239240800134380",
   },
 
+  // Universitas Gunadarma MKU & DGX (2 certificates)
+  {
+    id: 26,
+    name: "Focus Group Discussion (FGD) Speaker — Advanced Practicum DGX",
+    issuer: "Mata Kuliah Unggulan Gunadarma",
+    collectionSlug: "gunadarma-mku",
+    issueDate: "Apr 2025",
+    image: "/images/certificates/narsum.png",
+    featuredInStack: true,
+  },
   {
     id: 27,
-    name: "Internetworking with VPC（Exam）",
-    issuer: "Alibaba Cloud",
-    issueDate: "Sep 2024",
-    image: "/images/certificates/vpc.jpg",
-    credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC20240900136780",
+    name: "Advanced Practicum Assistant — Mata Kuliah Unggulan Gunadarma",
+    issuer: "Mata Kuliah Unggulan Gunadarma",
+    collectionSlug: "gunadarma-mku",
+    issueDate: "Dec 2024",
+    image: "/images/certificates/Asisten.png",
+    featuredInStack: true,
   },
 
+  // Google Developer, Komdigi & TBI (3 certificates)
   {
     id: 28,
-    name: "Handle Large Traffic with Load Balancer（Exam）",
-    issuer: "Alibaba Cloud",
-    issueDate: "Sep 2024",
-    image: "/images/certificates/hlc.jpg",
-    credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFC06240900146770",
+    name: "English for Business Communication",
+    issuer: "TBI Bandung",
+    collectionSlug: "google-komdigi-tbi",
+    issueDate: "Jul 2025",
+    image: "/images/certificates/english.png",
+    featuredInStack: true,
   },
-
   {
     id: 29,
-    name: "Process Images in OSS by using IMG",
-    issuer: "Alibaba Cloud",
-    issueDate: "Sep 2024",
-    image: "/images/certificates/pio.png",
-    credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW336241000165583",
+    name: "APAC Google Developer Challenge 2025",
+    issuer: "Google Developer",
+    collectionSlug: "google-komdigi-tbi",
+    issueDate: "Jun 2025",
+    image: "/images/certificates/h2s.png",
+    featuredInStack: true,
   },
-
   {
     id: 30,
-    name: "OSS Fundamentals",
-    issuer: "Alibaba Cloud",
-    issueDate: "Sep 2024",
-    image: "/images/certificates/ossfund.png",
-    credentialUrl:
-      "https://edu.alibabacloud.com/clouder/Certificate/search?type=1&num=ACFW266241000165589",
+    name: "Digital Talent Microcredential",
+    issuer: "Komdigi",
+    collectionSlug: "google-komdigi-tbi",
+    issueDate: "Aug 2024",
+    image: "/images/certificates/komdigi.png",
+    featuredInStack: true,
   },
 
+  // Vocational & Industry Foundations (3 certificates)
   {
-    id: 27,
-    name: "Lsp MIcrotic",
+    id: 31,
+    name: "LSP MikroTik Network Competency Certification",
     issuer: "SMKN 1 Nganjuk",
+    collectionSlug: "vocational-industry",
     issueDate: "Apr 2021",
     image: "/images/certificates/lsp.png",
+    featuredInStack: true,
   },
-
   {
-    id: 28,
-    name: "Yoiso Web",
-    issuer: "Intern SMK",
-    issueDate: "Jan-Jun 2021",
+    id: 32,
+    name: "Industry Internship Certificate — Yoiso Web",
+    issuer: "Yoiso Web",
+    collectionSlug: "vocational-industry",
+    issueDate: "Jan–Jun 2021",
     image: "/images/certificates/yoiso.png",
+    featuredInStack: true,
   },
   {
-    id: 29,
-    name: "Miji Miji Food",
-    issuer: "Intern SMK",
-    issueDate: "Jun-Dec2021",
+    id: 33,
+    name: "Industry Internship Certificate — Miji-Miji Food",
+    issuer: "Miji-Miji Food",
+    collectionSlug: "vocational-industry",
+    issueDate: "Jun–Dec 2021",
     image: "/images/certificates/miji.png",
+    featuredInStack: true,
   },
 ];

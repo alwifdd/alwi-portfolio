@@ -1,141 +1,990 @@
 /* src/styles/CertificateSection.module.css */
 
 .certificateSection {
-  background-color: var(--light-bg-color); /* Latar belakang putih */
-  padding: 80px 0;
+  position: relative;
+  padding: 96px 0;
+}
+
+.sectionHeader {
+  max-width: 740px;
+  margin: 0 auto 54px;
   text-align: center;
-  /* Pattern bisa ditambahkan di sini jika diinginkan (seperti HeroSection) */
-  background: radial-gradient(
-      ellipse at center,
-      rgba(255, 255, 255, 1) 0%,
-      rgba(255, 255, 255, 0.1) 70%,
-      rgba(255, 255, 255, 0) 100%
-    ),
-    url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='rgba(0,0,0,0.02)'%3E%3Cpath d='M0 0h1v40H0V0zm39 0h1v40h-1V0zM0 0h40v1H0V0zm0 39h40v1H0V39z' /%3E%3C/g%3E%3C/svg%3E")
-      repeat,
-    var(--light-bg-color);
-  background-size: cover, 40px 40px, auto;
-  background-position: center center, 0 0, 0 0;
-  background-attachment: fixed, scroll, scroll;
 }
 
 .sectionTitle {
-  font-size: 3em;
-  font-weight: 700;
-  margin-bottom: 60px;
-  color: var(--text-color);
-  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  font-size: clamp(2.3rem, 4.4vw, 3.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
 }
 
-.certificatesGrid {
+.sectionSubtitle {
+  margin: 0 auto;
+  max-width: 620px;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--ink-500);
+}
+
+.archiveSummaryRow {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.summaryPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(186, 230, 253, 0.72);
+  font-size: 0.82rem;
+  color: var(--ink-700);
+  box-shadow: 0 6px 18px -6px rgba(12, 53, 106, 0.06);
+}
+
+.summaryPill svg {
+  color: var(--electric-blue);
+}
+
+.summaryPill strong {
+  font-family: var(--font-display), sans-serif;
+  color: var(--electric-blue-deep);
+}
+
+/* =================================================
+   STACKED COLLECTION CARDS GRID
+================================================= */
+.collectionsGrid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(300px, 1fr)
-  ); /* 3 kolom di desktop */
-  gap: 30px; /* Jarak antar kartu sertifikat */
-  margin-bottom: 60px;
-  justify-items: center; /* Pusatkan item di grid */
-  max-width: 1200px; /* Batasi lebar grid */
-  margin-left: auto;
-  margin-right: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
 }
 
-.certificateCard {
-  background-color: var(--light-bg-color);
-  border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+.collectionReveal {
+  display: flex;
+}
+
+.collectionCard {
+  appearance: none;
+  width: 100%;
+  padding: 16px 16px 22px;
+  border-radius: 30px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.38s var(--ease-out-expo),
+    box-shadow 0.38s var(--ease-out-expo),
+    border-color 0.35s ease;
+}
+
+.collectionCard:hover,
+.collectionCard:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* Top Visual Stack Well */
+.stackStage {
+  position: relative;
+  width: 100%;
+  height: 226px;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      color-mix(in srgb, var(--stack-accent, #0284c7) 18%, #ffffff) 0%,
+      rgba(235, 246, 255, 0.92) 72%,
+      rgba(224, 242, 254, 0.85) 100%
+    );
+  border: 1px solid rgba(186, 230, 253, 0.65);
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer; /* Menunjukkan bahwa kartu bisa diklik */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px 16px;
+}
+
+.countBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(186, 230, 253, 0.85);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--electric-blue-deep);
+  box-shadow: 0 6px 16px -4px rgba(12, 53, 106, 0.12);
+}
+
+.stackDeck {
+  position: relative;
+  width: min(242px, 84%);
+  height: 162px;
+}
+
+.stackCardLayer {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 5px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 26px -8px rgba(12, 53, 106, 0.16);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.44s var(--ease-spring),
+    box-shadow 0.44s var(--ease-out-expo),
+    opacity 0.35s ease;
+}
+
+.layerGhost {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72),
+    rgba(224, 242, 254, 0.55)
+  );
+  border-color: rgba(125, 211, 252, 0.38);
+}
+
+.layerBack {
+  z-index: 1;
+  transform: translate3d(-10px, -11px, 0) rotate(-3.8deg) scale(0.9);
+  opacity: 0.78;
+}
+
+.layerMid {
+  z-index: 2;
+  transform: translate3d(10px, -7px, 0) rotate(3.2deg) scale(0.95);
+  opacity: 0.9;
+}
+
+.layerFront {
+  z-index: 3;
+  transform: translate3d(0, 3px, 0) rotate(0deg) scale(1);
+}
+
+.collectionCard:hover .layerBack,
+.collectionCard:focus-visible .layerBack {
+  transform: translate3d(-19px, -17px, 0) rotate(-6.8deg) scale(0.91);
+  opacity: 0.9;
+}
+
+.collectionCard:hover .layerMid,
+.collectionCard:focus-visible .layerMid {
+  transform: translate3d(19px, -13px, 0) rotate(5.6deg) scale(0.96);
+  opacity: 0.96;
+}
+
+.collectionCard:hover .layerFront,
+.collectionCard:focus-visible .layerFront {
+  transform: translate3d(0, -1px, 0) scale(1.025);
+  box-shadow: 0 18px 34px -8px rgba(12, 53, 106, 0.24);
+}
+
+.layerImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Collection Body */
+.collectionBody {
+  padding: 18px 8px 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.providerRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.providerLogoWrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid rgba(14, 165, 233, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(12, 53, 106, 0.06);
+}
+
+.providerLogoWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.providerMonogram {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue-500), var(--electric-blue));
+  color: #ffffff;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.issuerLabel {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+}
+
+.collectionTitle {
+  margin: 0 0 8px;
+  font-size: 1.28rem;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  color: var(--ink-900);
+}
+
+.collectionDesc {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--ink-500);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.collectionFooter {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(14, 165, 233, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.verifiedMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-400);
+}
+
+.verifiedMeta svg {
+  color: #10b981;
+}
+
+.openStackCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--electric-blue);
+}
+
+.openStackArrow {
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.collectionCard:hover .openStackArrow {
+  transform: translateX(3px);
+}
+
+.bottomCtaRow {
+  margin-top: 44px;
+  display: flex;
+  justify-content: center;
+}
+
+/* =================================================
+   ARCHIVE OVERLAY & DETAIL PREVIEW MODAL
+================================================= */
+.overlayBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  padding: clamp(12px, 3vw, 28px);
+  background: rgba(11, 25, 44, 0.52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: backdropFade 0.26s var(--ease-out-expo) both;
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.archiveSheet {
+  width: min(1160px, 100%);
+  max-height: min(880px, calc(100dvh - 28px));
+  border-radius: 30px;
+  background: rgba(248, 252, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 36px 90px -16px rgba(8, 28, 60, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: sheetRise 0.34s var(--ease-out-expo) both;
+}
+
+@keyframes sheetRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.sheetTopBar {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(14, 165, 233, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.collectionHeaderTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sheetLogoBox,
+.sheetLogoFallback {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(14, 165, 233, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  color: var(--electric-blue);
+  font-size: 1.2rem;
+}
+
+.sheetLogoBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sheetTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sheetTitle {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.sheetCountBadge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(224, 242, 254, 0.9);
+  color: var(--electric-blue-deep);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.sheetSubtitle {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-500);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.backToCollectionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  background: rgba(240, 248, 255, 0.95);
+  color: var(--electric-blue-deep);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.backToCollectionBtn:hover {
+  background: rgba(224, 242, 254, 1);
+  transform: translateX(-2px);
+}
+
+.sheetTopActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.certStepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(240, 248, 255, 0.9);
+  border: 1px solid rgba(14, 165, 233, 0.16);
+}
+
+.stepperBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: var(--ink-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.stepperBtn:hover {
+  background: var(--electric-blue);
+  color: #ffffff;
+}
+
+.stepperLabel {
+  padding: 0 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.issuerExternalBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 165, 233, 0.2);
+  background: #ffffff;
+  color: var(--blue-600);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.issuerExternalBtn:hover {
+  background: rgba(240, 248, 255, 1);
+  color: var(--electric-blue-deep);
+}
+
+.closeSheetBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  color: var(--ink-700);
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.closeSheetBtn:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  transform: scale(1.04);
+}
+
+/* Toolbar */
+.sheetToolbar {
+  padding: 12px 24px;
+  border-bottom: 1px solid rgba(14, 165, 233, 0.1);
+  background: rgba(240, 248, 255, 0.55);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.collectionTabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
   max-width: 100%;
 }
 
-.certificateCard:hover {
-  transform: translateY(-5px); /* Efek angkat saat hover */
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+.collectionTabs::-webkit-scrollbar {
+  display: none;
 }
 
-/* Ganti blok .certificateThumbnail Anda dengan yang ini */
-
-.certificateThumbnail {
-  width: 100%;
-  height: 200px;
-
-  /* UBAH DARI 'cover' MENJADI 'contain' */
-  object-fit: contain;
-
-  border-bottom: 1px solid #eee;
-
-  /* Tambahkan background lembut untuk mengisi ruang kosong */
-  background-color: #f9f9f9;
-  padding: 8px; /* Tambahkan sedikit padding agar tidak menempel */
-}
-
-.cardInfo {
-  padding: 15px;
-  text-align: left;
-}
-
-.certificateName {
-  font-size: 1.1em;
+.collectionTab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-500);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.8rem;
   font-weight: 600;
-  margin-bottom: 5px;
-  color: var(--text-color);
-  min-height: 2.2em; /* Minimal tinggi agar nama tidak bergeser */
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.collectionTab:hover {
+  color: var(--ink-900);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.collectionTabActive {
+  color: var(--electric-blue-deep);
+  background: #ffffff;
+  border-color: rgba(125, 211, 252, 0.65);
+  box-shadow: 0 4px 12px -4px rgba(14, 165, 233, 0.18);
+}
+
+.tabCount {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.1);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.searchBox {
+  position: relative;
+  width: min(270px, 100%);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-400);
+  font-size: 0.92rem;
+}
+
+.searchBox input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 165, 233, 0.2);
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--ink-900);
+}
+
+.searchBox input:focus {
+  outline: 2px solid var(--electric-blue);
+  border-color: transparent;
+}
+
+/* Sheet Body */
+.sheetBody {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.archiveGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.archiveCertCard {
+  appearance: none;
+  padding: 12px 12px 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(14, 165, 233, 0.12);
+  box-shadow: 0 8px 24px -10px rgba(12, 53, 106, 0.1);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    box-shadow 0.28s var(--ease-out-expo),
+    border-color 0.25s ease;
+}
+
+.archiveCertCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 16px 34px -10px rgba(14, 116, 214, 0.18);
+}
+
+.archiveThumbFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.42 / 1;
+  border-radius: 13px;
+  background: #f4f8fc;
+  padding: 8px;
   overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2; /* Batasi 2 baris */
-  -webkit-box-orient: vertical;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.certificateIssuer {
-  font-size: 0.9em;
-  color: var(--secondary-color);
+.archiveThumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s var(--ease-out-expo);
 }
 
-.noCertificates {
-  font-size: 1.2em;
-  color: var(--secondary-color);
-  margin-top: 30px;
-  grid-column: 1 / -1; /* Agar pesan di tengah grid */
+.archiveCertCard:hover .archiveThumbImg {
+  transform: scale(1.03);
 }
 
-.seeAllButton {
-  margin-top: 30px;
-  display: inline-block;
+.verifiedChip {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: #059669;
+  font-size: 0.69rem;
+  font-weight: 700;
 }
 
-/* Responsif Mobile */
-/* Ganti seluruh blok @media Anda dengan yang ini */
+.archiveCertBody {
+  padding: 12px 4px 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
 
-@media (max-width: 768px) {
-  .sectionTitle {
-    font-size: 2em;
-    margin-bottom: 40px;
-  }
-  .certificatesGrid {
-    grid-template-columns: 1fr; /* 1 kolom di mobile */
-    gap: 20px;
+.archiveCertDate {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.73rem;
+  color: var(--ink-400);
+  margin-bottom: 4px;
+}
+
+.archiveCertTitle {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-900);
+}
+
+.inspectHint {
+  margin-top: auto;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--electric-blue);
+}
+
+/* Detail View */
+.detailView {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.detailImageStage {
+  border-radius: 22px;
+  background: linear-gradient(145deg, #eef6ff 0%, #ffffff 100%);
+  border: 1px solid rgba(186, 230, 253, 0.65);
+  padding: clamp(12px, 2vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detailImage {
+  width: 100%;
+  height: auto;
+  max-height: 64dvh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px -12px rgba(12, 53, 106, 0.18);
+}
+
+.detailSidebar {
+  padding: 24px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid rgba(14, 165, 233, 0.14);
+  box-shadow: 0 12px 30px -12px rgba(12, 53, 106, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detailIssuerBadge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(224, 242, 254, 0.9);
+  color: var(--electric-blue-deep);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.detailCertTitle {
+  margin: 0;
+  font-size: 1.38rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: var(--ink-900);
+}
+
+.credentialBox {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f4f9ff;
+  border: 1px solid rgba(14, 165, 233, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.credentialLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-400);
+}
+
+.credentialCode {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  word-break: break-all;
+}
+
+.detailSkills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.detailSkillTag {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(240, 248, 255, 0.95);
+  border: 1px solid rgba(14, 165, 233, 0.14);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.detailActions {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.verifyPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--blue-500) 0%, var(--electric-blue) 100%);
+  color: #ffffff;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 12px 26px -8px rgba(37, 99, 235, 0.42);
+  transition: transform 0.25s var(--ease-out-expo), filter 0.25s ease;
+}
+
+.verifyPrimaryBtn:hover {
+  color: #ffffff;
+  transform: translateY(-1.5px);
+  filter: brightness(1.04);
+}
+
+.openImageSecondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(240, 248, 255, 0.9);
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  color: var(--electric-blue-deep);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.openImageSecondaryBtn:hover {
+  background: rgba(224, 242, 254, 1);
+  color: var(--electric-blue-deep);
+}
+
+.emptyFilterState {
+  padding: 56px 20px;
+  text-align: center;
+  color: var(--ink-500);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 980px) {
+  .collectionsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* --- PERBAIKAN UTAMA DI SINI --- */
-  .certificateThumbnail {
-    height: 180px;
-    object-fit: contain; /* <-- Tambahkan ini */
-    background-color: #f9f9f9; /* <-- Tambahkan ini */
-    padding: 8px; /* <-- Tambahkan ini */
+  .archiveGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .cardInfo {
-    padding: 10px;
+  .detailView {
+    grid-template-columns: 1fr;
   }
-  .certificateName {
-    font-size: 1em;
-    min-height: auto;
+}
+
+@media (max-width: 640px) {
+  .collectionsGrid {
+    grid-template-columns: 1fr;
   }
-  .certificateIssuer {
-    font-size: 0.8em;
+
+  .archiveGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sheetTopBar {
+    padding: 14px 16px;
+  }
+
+  .sheetToolbar {
+    padding: 10px 16px;
+  }
+
+  .sheetBody {
+    padding: 16px;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .issuerExternalBtn {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collectionCard,
+  .stackCardLayer,
+  .overlayBackdrop,
+  .archiveSheet {
+    animation: none;
+    transition: none;
   }
 }

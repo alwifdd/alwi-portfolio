@@ -1,79 +1,134 @@
-// src/components/DocumentationModal.tsx
-"use client"; // Penting karena menggunakan interaksi (onClick)
+"use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
-import styles from "../styles/DocumentationModal.module.css"; // BARU: Kita akan buat file CSS ini
-import { DocumentationItem } from "../data/documentation"; // Impor interface DocumentationItem
+import { FiCalendar, FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
+import type { DocumentationViewItem } from "@/sanity/lib/types";
+import styles from "../styles/DocumentationModal.module.css";
 
 interface DocumentationModalProps {
-  doc: DocumentationItem;
+  items: DocumentationViewItem[];
+  activeIndex: number;
+  onChangeIndex: (nextIndex: number) => void;
   onClose: () => void;
 }
 
 const DocumentationModal: React.FC<DocumentationModalProps> = ({
-  doc,
+  items,
+  activeIndex,
+  onChangeIndex,
   onClose,
 }) => {
-  const modalRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  const doc = items[activeIndex];
 
-  // Menutup modal saat klik di luar area konten atau tombol ESC
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        modalRef.current &&
-        !modalRef.current.contains(event.target as Node)
-      ) {
-        onClose();
-      }
+    setMounted(true);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
     };
+  }, []);
 
-    const handleEscapeKey = (event: KeyboardEvent) => {
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
+      } else if (event.key === "ArrowRight" && items.length > 1) {
+        onChangeIndex((activeIndex + 1) % items.length);
+      } else if (event.key === "ArrowLeft" && items.length > 1) {
+        onChangeIndex((activeIndex - 1 + items.length) % items.length);
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleEscapeKey);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeIndex, items.length, onChangeIndex, onClose]);
 
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleEscapeKey);
-    };
-  }, [onClose]);
+  if (!mounted || !doc) return null;
 
-  return (
-    <div className={styles.modalOverlay}>
-      <div className={styles.modalContent} ref={modalRef}>
-        <button onClick={onClose} className={styles.closeButton}>
-          &times; {/* Tanda silang (X) */}
-        </button>
+  return createPortal(
+    <div
+      className={styles.modalOverlay}
+      role="dialog"
+      aria-modal="true"
+      aria-label={doc.title}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className={styles.modalContent}>
+        <div className={styles.modalHeader}>
+          <div className={styles.headerMeta}>
+            <span className={styles.categoryChip}>{doc.category}</span>
+            <span className={styles.dateChip}>
+              <FiCalendar aria-hidden="true" />
+              {doc.date}
+            </span>
+          </div>
 
-        {/* Gambar Dokumentasi */}
-        <Image
-          src={doc.image}
-          alt={doc.title}
-          width={900} // Ukuran gambar besar di modal
-          height={600}
-          style={{ objectFit: "contain" }}
-          quality={95}
-          className={styles.modalImage}
-        />
+          <div className={styles.headerControls}>
+            {items.length > 1 && (
+              <div className={styles.stepper}>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onChangeIndex(
+                      (activeIndex - 1 + items.length) % items.length,
+                    )
+                  }
+                  aria-label="Previous moment"
+                >
+                  <FiChevronLeft />
+                </button>
+                <span>
+                  {activeIndex + 1} / {items.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onChangeIndex((activeIndex + 1) % items.length)
+                  }
+                  aria-label="Next moment"
+                >
+                  <FiChevronRight />
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={onClose}
+              className={styles.closeButton}
+              aria-label="Close modal"
+            >
+              <FiX />
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.imageStage}>
+          <Image
+            src={doc.imageUrl}
+            alt={doc.imageAlt || doc.title}
+            width={1100}
+            height={740}
+            quality={95}
+            className={styles.modalImage}
+          />
+        </div>
 
         <div className={styles.modalDetails}>
-          <h3 className={styles.modalTitle}>{doc.title}</h3>{" "}
-          {/* Menampilkan judul */}
-          <p className={styles.modalMeta}>
-            {doc.category} - {doc.date}
-          </p>{" "}
-          {/* Menampilkan kategori dan tanggal */}
-          {doc.description /* Menampilkan deskripsi jika ada */ && (
+          <h3 className={styles.modalTitle}>{doc.title}</h3>
+          {doc.description && (
             <p className={styles.modalDescription}>{doc.description}</p>
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 

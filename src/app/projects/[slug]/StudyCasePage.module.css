@@ -5,16 +5,50 @@
 /* ================================================= */
 
 .studyCaseHeader {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   width: 100%;
+  padding: 16px 16px 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
 
-  padding: 28px clamp(24px, 4vw, 60px);
+.studyCaseNavPill {
+  pointer-events: auto;
+  width: min(1140px, 100%);
+  min-height: 54px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 12px 32px -10px rgba(12, 53, 106, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
 
-  background: rgba(255, 255, 255, 0.94);
+.allProjectsLink {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(240, 248, 255, 0.85);
+  border: 1px solid rgba(14, 165, 233, 0.16);
+  transition: background 0.2s ease, color 0.2s ease;
+}
 
-  border-bottom: 1px solid rgba(20, 30, 45, 0.055);
-
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.allProjectsLink:hover {
+  background: rgba(224, 242, 254, 1);
+  color: var(--electric-blue-deep);
 }
 
 /* ================================================= */
@@ -73,9 +107,7 @@
 .studyCasePage {
   width: 100%;
   min-height: 100vh;
-
-  background: #ffffff;
-
+  background: var(--bg-canvas);
   overflow: hidden;
 }
 
@@ -84,21 +116,22 @@
 /* ================================================= */
 
 .hero {
-  width: min(1200px, calc(100% - 56px));
+  width: min(1040px, calc(100% - 48px));
 
   margin: 0 auto;
 
-  padding: 74px 0 92px;
+  padding: 44px 0 42px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 
   display: grid;
 
   grid-template-columns:
-    minmax(0, 0.92fr)
-    minmax(0, 1.08fr);
+    minmax(0, 1fr)
+    minmax(0, 1fr);
 
   align-items: center;
 
-  gap: clamp(72px, 6vw, 96px);
+  gap: clamp(36px, 4.5vw, 64px);
 }
 
 /* ================================================= */
@@ -422,11 +455,11 @@
 /* ================================================= */
 
 .article {
-  width: min(1200px, calc(100% - 56px));
+  width: min(1040px, calc(100% - 44px));
 
   margin: 0 auto;
 
-  padding: 40px 0 120px;
+  padding: 36px 0 92px;
 
   overflow: hidden;
 }

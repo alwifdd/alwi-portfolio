@@ -2,22 +2,16 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import ScrollReveal from "./ScrollReveal";
+import type { ArticleViewItem } from "@/sanity/lib/types";
 import styles from "../styles/ArticlesSection.module.css";
 
-export type Article = {
-  _id: string;
-  title: string;
-  description: string;
-  publishedAt: string;
-  readTime?: string;
-  mediumUrl: string;
-  category?: string;
-  thumbnailUrl: string;
-  thumbnailAlt?: string;
-};
+export type Article = ArticleViewItem;
 
 type ArticlesSectionProps = {
   articles: Article[];
+  heading?: string;
+  subtitle?: string;
 };
 
 const getAccent = (category?: string) => {
@@ -25,15 +19,15 @@ const getAccent = (category?: string) => {
 
   if (normalized.includes("qa") || normalized.includes("testing")) {
     return {
-      color: "#8B5CF6",
-      soft: "#F3EEFF",
+      color: "#0284c7",
+      soft: "rgba(255, 255, 255, 0.88)",
     };
   }
 
   if (normalized.includes("data")) {
     return {
-      color: "#3B82F6",
-      soft: "#EDF5FF",
+      color: "#2563eb",
+      soft: "rgba(255, 255, 255, 0.88)",
     };
   }
 
@@ -43,108 +37,96 @@ const getAccent = (category?: string) => {
     normalized.includes("machine")
   ) {
     return {
-      color: "#10B981",
-      soft: "#ECFBF5",
+      color: "#0ea5e9",
+      soft: "rgba(255, 255, 255, 0.88)",
     };
   }
 
   if (normalized.includes("ui") || normalized.includes("ux")) {
     return {
-      color: "#F59E0B",
-      soft: "#FFF7E8",
-    };
-  }
-
-  if (normalized.includes("web")) {
-    return {
-      color: "#06B6D4",
-      soft: "#ECFAFC",
-    };
-  }
-
-  if (normalized.includes("career")) {
-    return {
-      color: "#EC4899",
-      soft: "#FFF0F7",
+      color: "#06b6d4",
+      soft: "rgba(255, 255, 255, 0.88)",
     };
   }
 
   return {
-    color: "#6366F1",
-    soft: "#F1F2FF",
+    color: "#2563eb",
+    soft: "rgba(255, 255, 255, 0.88)",
   };
 };
 
-const ArticlesSection: React.FC<ArticlesSectionProps> = ({ articles }) => {
+const ArticlesSection: React.FC<ArticlesSectionProps> = ({
+  articles,
+  heading = "What I Read & Write",
+  subtitle = "Notes, technical explorations, and stories I've been writing and learning along the way.",
+}) => {
   const [showAll, setShowAll] = useState(false);
 
-  if (articles.length === 0) {
+  if (!articles || articles.length === 0) {
     return null;
   }
 
   const visibleArticles = showAll ? articles : articles.slice(0, 3);
 
   return (
-    <section className={styles.section}>
+    <section id="writing" className={styles.section}>
       <div className={styles.container}>
-        <div className={styles.heading}>
-          <h2 className={styles.title}>What I Read &amp; Write</h2>
-
-          <p className={styles.subtitle}>
-            Things I&apos;ve been reading, exploring, writing and learning
-            along the way.
-          </p>
-        </div>
+        <ScrollReveal className={styles.heading}>
+          <span className="section-eyebrow">Writing & Notes</span>
+          <h2 className={styles.title}>{heading}</h2>
+          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+        </ScrollReveal>
 
         <div className={styles.grid}>
-          {visibleArticles.map((article) => {
+          {visibleArticles.map((article, index) => {
             const accent = getAccent(article.category);
 
             return (
-              <a
-                key={article._id}
-                href={article.mediumUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.card}
-                style={
-                  {
-                    "--accent": accent.color,
-                    "--accent-soft": accent.soft,
-                  } as React.CSSProperties
-                }
-              >
-                <div className={styles.imageWrapper}>
-                  <Image
-                    src={article.thumbnailUrl}
-                    alt={article.thumbnailAlt || article.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 360px"
-                    className={styles.image}
-                  />
+              <ScrollReveal key={article._id} delayMs={index * 70}>
+                <a
+                  href={article.mediumUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.card}
+                  style={
+                    {
+                      "--accent": accent.color,
+                      "--accent-soft": accent.soft,
+                    } as React.CSSProperties
+                  }
+                >
+                  <div className={styles.imageWrapper}>
+                    <Image
+                      src={article.thumbnailUrl}
+                      alt={article.thumbnailAlt || article.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 380px"
+                      className={styles.image}
+                    />
 
-                  <div className={styles.glass}>
-                    {article.readTime && (
+                    <div className={styles.glass}>
                       <div className={styles.meta}>
-                        <span>{article.readTime}</span>
+                        {article.category && <span>{article.category}</span>}
+                        {article.category && article.readTime && (
+                          <span> · </span>
+                        )}
+                        {article.readTime && <span>{article.readTime}</span>}
                       </div>
-                    )}
 
-                    <h3 className={styles.cardTitle}>
-                      {article.title}
-                    </h3>
+                      <h3 className={styles.cardTitle}>{article.title}</h3>
+                    </div>
                   </div>
-                </div>
 
-                <div className={styles.cardBody}>
-                  <p>{article.description}</p>
+                  <div className={styles.cardBody}>
+                    <p>{article.description}</p>
 
-                  <span className={styles.readMore}>
-                    Read on Medium
-                    <span className={styles.arrow}>↗</span>
-                  </span>
-                </div>
-              </a>
+                    <span className={styles.readMore}>
+                      Read on Medium
+                      <span className={styles.arrow}>↗</span>
+                    </span>
+                  </div>
+                </a>
+              </ScrollReveal>
             );
           })}
         </div>
@@ -153,10 +135,10 @@ const ArticlesSection: React.FC<ArticlesSectionProps> = ({ articles }) => {
           <div className={styles.showMoreWrapper}>
             <button
               type="button"
-              className={styles.showMore}
+              className="btn"
               onClick={() => setShowAll((prev) => !prev)}
             >
-              {showAll ? "Show Less" : "Show More"}
+              {showAll ? "Show Fewer Articles" : `Show All ${articles.length} Articles`}
             </button>
           </div>
         )}

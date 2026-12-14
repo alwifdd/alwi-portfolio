@@ -2,123 +2,180 @@
 
 .modalOverlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.7); /* Latar belakang gelap transparan */
+  inset: 0;
+  z-index: 2000;
+  padding: clamp(12px, 3vw, 28px);
+  background: rgba(11, 25, 44, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000; /* Pastikan di atas semua konten lain */
-  backdrop-filter: blur(5px); /* Efek blur pada latar belakang */
+  animation: fadeIn 0.24s var(--ease-out-expo) both;
 }
 
-.modalContent {
-  background-color: var(--light-bg-color); /* Putih */
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  position: relative;
-  max-width: 90vw; /* Lebar maksimal modal */
-  max-height: 90vh; /* Tinggi maksimal modal */
-  overflow-y: auto; /* Izinkan scroll jika konten terlalu panjang */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  animation: modalFadeIn 0.3s ease-out; /* Animasi fade in modal */
-}
-
-@keyframes modalFadeIn {
+@keyframes fadeIn {
   from {
     opacity: 0;
-    transform: scale(0.9);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
+}
+
+.modalContent {
+  width: min(880px, 100%);
+  max-height: calc(100dvh - 28px);
+  border-radius: 28px;
+  background: rgba(250, 253, 255, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 36px 90px -16px rgba(8, 28, 60, 0.38);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalRise 0.32s var(--ease-out-expo) both;
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modalHeader {
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(14, 165, 233, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.headerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.categoryChip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(224, 242, 254, 0.95);
+  color: var(--electric-blue-deep);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.dateChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--ink-500);
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(240, 248, 255, 0.9);
+  border: 1px solid rgba(14, 165, 233, 0.16);
+}
+
+.stepper button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: var(--ink-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.stepper button:hover {
+  background: var(--electric-blue);
+  color: #ffffff;
+}
+
+.stepper span {
+  padding: 0 7px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  color: var(--ink-700);
 }
 
 .closeButton {
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  background: none;
-  border: none;
-  font-size: 2em;
-  color: var(--secondary-color);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  color: var(--ink-700);
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: color 0.2s ease;
-  z-index: 10;
 }
 
 .closeButton:hover {
-  color: var(--text-color);
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.imageStage {
+  padding: 18px 22px 10px;
+  background: #f0f7ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .modalImage {
-  max-width: 100%;
+  width: 100%;
   height: auto;
-  min-height: 400px; /* Minimal tinggi agar gambar tidak terlalu kecil */
-  border-radius: var(--border-radius);
-  margin-bottom: 15px;
-  border: none;
-  background-color: transparent;
+  max-height: 54dvh;
+  object-fit: contain;
+  border-radius: 16px;
 }
 
 .modalDetails {
-  padding: 10px 0;
+  padding: 20px 26px 26px;
+  overflow-y: auto;
 }
 
 .modalTitle {
-  /* Gaya untuk judul dokumentasi */
-  font-size: 1.5em;
-  font-weight: 700;
-  margin-bottom: 5px;
-  color: var(--text-color);
-}
-
-.modalMeta {
-  /* Gaya untuk kategori dan tanggal */
-  font-size: 1em;
-  color: var(--secondary-color);
-  margin-bottom: 10px;
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink-900);
 }
 
 .modalDescription {
-  /* Gaya untuk deskripsi */
-  font-size: 1.1em;
-  color: var(--text-color);
-  line-height: 1.6;
-  margin-top: 10px;
-  text-align: center; /* Sesuaikan text-align */
-  max-width: 600px;
-}
-
-/* Responsif untuk Mobile */
-@media (max-width: 768px) {
-  .modalContent {
-    padding: 15px;
-    max-width: 95vw;
-    max-height: 95vh;
-  }
-  .closeButton {
-    font-size: 1.5em;
-  }
-  .modalImage {
-    max-width: 100%;
-    height: auto;
-    min-height: 250px;
-  }
-  .modalTitle {
-    font-size: 1.2em;
-  }
-  .modalMeta {
-    font-size: 0.9em;
-  }
-  .modalDescription {
-    font-size: 1em;
-  }
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink-700);
 }

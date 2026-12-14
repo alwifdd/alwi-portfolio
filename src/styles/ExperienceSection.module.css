@@ -2,13 +2,9 @@
 
 .experienceSection {
   position: relative;
-
   width: 100%;
-
-  padding: 120px 0 125px;
-
-  background: #ffffff;
-
+  padding: 96px 0;
+  background: transparent;
   overflow: hidden;
 }
 
@@ -101,15 +97,12 @@
 
   gap: 48px;
 
-  background: #f7f8fa;
-
-  border: 1px solid rgba(0, 0, 0, 0.04);
-
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
   border-radius: 30px;
-
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.055),
-    0 4px 12px rgba(0, 0, 0, 0.025);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 
   text-align: left;
 
@@ -932,14 +925,12 @@
 
   .timelineArea::before {
     top: 0;
-
-    background: linear-gradient(to bottom, #ffffff, transparent);
+    background: linear-gradient(to bottom, var(--bg-canvas), transparent);
   }
 
   .timelineArea::after {
     bottom: 0;
-
-    background: linear-gradient(to top, #ffffff, transparent);
+    background: linear-gradient(to top, var(--bg-canvas), transparent);
   }
 
   .timelineViewport {

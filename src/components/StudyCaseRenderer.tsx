@@ -1,5 +1,8 @@
 import Image from "next/image";
-import { PortableText, type PortableTextComponents } from "@portabletext/react";
+import {
+  PortableText,
+  type PortableTextComponents,
+} from "@portabletext/react";
 import type { PortableTextBlock, TypedObject } from "@portabletext/types";
 
 import { urlFor } from "@/sanity/lib/image";
@@ -70,10 +73,6 @@ interface GalleryBlock extends TypedObject {
   }[];
 }
 
-/* ================================================= */
-/* YOUTUBE VIDEO                                     */
-/* ================================================= */
-
 interface YouTubeVideoBlock extends TypedObject {
   _type: "youtubeVideo";
   title?: string;
@@ -81,10 +80,6 @@ interface YouTubeVideoBlock extends TypedObject {
   caption?: string;
   layout?: "content" | "wide";
 }
-
-/* ================================================= */
-/* QA DOCUMENTATION                                  */
-/* ================================================= */
 
 interface QADocumentationBlock extends TypedObject {
   _type: "qaDocumentation";
@@ -104,6 +99,13 @@ interface HighlightBlock extends TypedObject {
   textColor?: string;
 }
 
+interface CodeBlock extends TypedObject {
+  _type: "codeBlock";
+  filename?: string;
+  language?: string;
+  code?: string;
+}
+
 interface SpacerBlock extends TypedObject {
   _type: "spacer";
   size?: "small" | "medium" | "large";
@@ -121,6 +123,7 @@ export type StudyCaseBlock =
   | YouTubeVideoBlock
   | QADocumentationBlock
   | HighlightBlock
+  | CodeBlock
   | SpacerBlock;
 
 /* ================================================= */
@@ -130,22 +133,14 @@ export type StudyCaseBlock =
 function getYouTubeVideoId(url: string): string | null {
   try {
     const parsedUrl = new URL(url);
-
     const hostname = parsedUrl.hostname.replace("www.", "");
 
-    /* youtube.com/watch?v=... */
     if (hostname === "youtube.com" || hostname === "m.youtube.com") {
       if (parsedUrl.pathname === "/watch") {
         return parsedUrl.searchParams.get("v");
       }
 
-      /*
-        youtube.com/embed/...
-        youtube.com/shorts/...
-        youtube.com/live/...
-      */
       const pathParts = parsedUrl.pathname.split("/").filter(Boolean);
-
       if (
         pathParts[0] === "embed" ||
         pathParts[0] === "shorts" ||
@@ -155,10 +150,8 @@ function getYouTubeVideoId(url: string): string | null {
       }
     }
 
-    /* youtu.be/... */
     if (hostname === "youtu.be") {
       const pathParts = parsedUrl.pathname.split("/").filter(Boolean);
-
       return pathParts[0] || null;
     }
 
@@ -169,36 +162,24 @@ function getYouTubeVideoId(url: string): string | null {
 }
 
 function getYouTubeEmbedUrl(url?: string) {
-  if (!url) {
-    return null;
-  }
-
+  if (!url) return null;
   const videoId = getYouTubeVideoId(url);
-
-  if (!videoId) {
-    return null;
-  }
-
-  /*
-    youtube-nocookie = privacy enhanced embed
-  */
+  if (!videoId) return null;
   return `https://www.youtube-nocookie.com/embed/${videoId}`;
 }
 
 /* ================================================= */
-/* PORTABLE TEXT COMPONENTS                          */
+/* PORTABLE TEXT COMPONENTS — MEDIUM EDITORIAL FLOW  */
 /* ================================================= */
 
 const components: PortableTextComponents = {
   block: {
     normal: ({ children }) => <p className={styles.paragraph}>{children}</p>,
-
+    lead: ({ children }) => <p className={styles.leadParagraph}>{children}</p>,
+    kicker: ({ children }) => <p className={styles.kickerLine}>{children}</p>,
     h2: ({ children }) => <h2 className={styles.richH2}>{children}</h2>,
-
     h3: ({ children }) => <h3 className={styles.richH3}>{children}</h3>,
-
     h4: ({ children }) => <h4 className={styles.richH4}>{children}</h4>,
-
     blockquote: ({ children }) => (
       <blockquote className={styles.quote}>{children}</blockquote>
     ),
@@ -206,14 +187,18 @@ const components: PortableTextComponents = {
 
   list: {
     bullet: ({ children }) => <ul className={styles.list}>{children}</ul>,
-
     number: ({ children }) => <ol className={styles.list}>{children}</ol>,
   },
 
   marks: {
+    code: ({ children }) => (
+      <code className={styles.inlineCode}>{children}</code>
+    ),
+    highlight: ({ children }) => (
+      <mark className={styles.inlineHighlight}>{children}</mark>
+    ),
     link: ({ children, value }) => {
       const href = typeof value?.href === "string" ? value.href : "#";
-
       const external = href.startsWith("http");
 
       return (
@@ -230,15 +215,12 @@ const components: PortableTextComponents = {
   },
 
   types: {
-    /* ================================================= */
-    /* SECTION TITLE                                     */
-    /* ================================================= */
-
+    /* Legacy & structured Section Title — rendered seamlessly in Medium reading flow */
     sectionTitle: ({ value }) => {
       const block = value as SectionTitleBlock;
 
       return (
-        <section className={styles.sectionTitleBlock}>
+        <div className={styles.sectionTitleBlock}>
           {block.eyebrow && (
             <span className={styles.eyebrow}>{block.eyebrow}</span>
           )}
@@ -250,20 +232,14 @@ const components: PortableTextComponents = {
           {block.subtitle && (
             <p className={styles.sectionSubtitle}>{block.subtitle}</p>
           )}
-        </section>
+        </div>
       );
     },
 
-    /* ================================================= */
-    /* IMAGE                                             */
-    /* ================================================= */
-
+    /* Image */
     studyCaseImage: ({ value }) => {
       const block = value as StudyCaseImageBlock;
-
-      if (!block.image) {
-        return null;
-      }
+      if (!block.image) return null;
 
       const imageUrl = urlFor(block.image).width(1800).quality(90).url();
 
@@ -293,10 +269,29 @@ const components: PortableTextComponents = {
       );
     },
 
-    /* ================================================= */
-    /* STATISTICS                                        */
-    /* ================================================= */
+    /* Code Block (Medium-style) */
+    codeBlock: ({ value }) => {
+      const block = value as CodeBlock;
+      if (!block.code) return null;
 
+      return (
+        <div className={styles.codeBlockWrap}>
+          {(block.filename || block.language) && (
+            <div className={styles.codeBlockHeader}>
+              <span>{block.filename || block.language}</span>
+              {block.filename && block.language && (
+                <span className={styles.codeLangBadge}>{block.language}</span>
+              )}
+            </div>
+          )}
+          <pre className={styles.codePre}>
+            <code>{block.code}</code>
+          </pre>
+        </div>
+      );
+    },
+
+    /* Statistics */
     statsBlock: ({ value }) => {
       const block = value as StatsBlock;
 
@@ -308,7 +303,6 @@ const components: PortableTextComponents = {
             {block.items?.map((item, index) => (
               <div key={item._key || index} className={styles.statCard}>
                 <strong className={styles.statValue}>{item.value}</strong>
-
                 <span className={styles.statLabel}>{item.label}</span>
               </div>
             ))}
@@ -317,10 +311,7 @@ const components: PortableTextComponents = {
       );
     },
 
-    /* ================================================= */
-    /* COLORED CARDS                                     */
-    /* ================================================= */
-
+    /* Colored Cards */
     cardGrid: ({ value }) => {
       const block = value as CardGridBlock;
 
@@ -341,8 +332,8 @@ const components: PortableTextComponents = {
                 key={card._key || index}
                 className={styles.colorCard}
                 style={{
-                  backgroundColor: card.backgroundColor || "#F5F7FA",
-                  color: card.textColor || "#333333",
+                  backgroundColor: card.backgroundColor || "#FFFFFF",
+                  color: card.textColor || "#1E293B",
                 }}
               >
                 {card.title && (
@@ -359,10 +350,7 @@ const components: PortableTextComponents = {
       );
     },
 
-    /* ================================================= */
-    /* TWO COLUMN                                        */
-    /* ================================================= */
-
+    /* Two Column */
     twoColumn: ({ value }) => {
       const block = value as TwoColumnBlock;
 
@@ -371,32 +359,27 @@ const components: PortableTextComponents = {
           <div
             className={styles.columnCard}
             style={{
-              backgroundColor: block.leftColor || "#F5F7FA",
+              backgroundColor: block.leftColor || "#FFFFFF",
             }}
           >
             {block.leftTitle && <h3>{block.leftTitle}</h3>}
-
             {block.leftText && <p>{block.leftText}</p>}
           </div>
 
           <div
             className={styles.columnCard}
             style={{
-              backgroundColor: block.rightColor || "#F5F7FA",
+              backgroundColor: block.rightColor || "#FFFFFF",
             }}
           >
             {block.rightTitle && <h3>{block.rightTitle}</h3>}
-
             {block.rightText && <p>{block.rightText}</p>}
           </div>
         </section>
       );
     },
 
-    /* ================================================= */
-    /* GALLERY                                           */
-    /* ================================================= */
-
+    /* Gallery */
     gallery: ({ value }) => {
       const block = value as GalleryBlock;
 
@@ -441,18 +424,11 @@ const components: PortableTextComponents = {
       );
     },
 
-    /* ================================================= */
-    /* YOUTUBE VIDEO                                     */
-    /* ================================================= */
-
+    /* YouTube Video */
     youtubeVideo: ({ value }) => {
       const block = value as YouTubeVideoBlock;
-
       const embedUrl = getYouTubeEmbedUrl(block.url);
-
-      if (!embedUrl) {
-        return null;
-      }
+      if (!embedUrl) return null;
 
       const layoutClass =
         block.layout === "content"
@@ -482,16 +458,10 @@ const components: PortableTextComponents = {
       );
     },
 
-    /* ================================================= */
-    /* QA DOCUMENTATION                                  */
-    /* ================================================= */
-
+    /* QA Documentation */
     qaDocumentation: ({ value }) => {
       const block = value as QADocumentationBlock;
-
-      if (!block.previewImage || !block.spreadsheetUrl) {
-        return null;
-      }
+      if (!block.previewImage || !block.spreadsheetUrl) return null;
 
       const imageUrl = urlFor(block.previewImage)
         .width(2200)
@@ -505,15 +475,11 @@ const components: PortableTextComponents = {
             ? styles.qaContent
             : styles.qaWide;
 
-      const previewImage = block.previewImage as {
-        alt?: string;
-      };
+      const previewImage = block.previewImage as { alt?: string };
 
       return (
         <section className={`${styles.qaSection} ${layoutClass}`}>
-          {block.title && (
-            <h3 className={styles.qaTitle}>{block.title}</h3>
-          )}
+          {block.title && <h3 className={styles.qaTitle}>{block.title}</h3>}
 
           <a
             href={block.spreadsheetUrl}
@@ -542,18 +508,15 @@ const components: PortableTextComponents = {
       );
     },
 
-    /* ================================================= */
-    /* HIGHLIGHT                                         */
-    /* ================================================= */
-
+    /* Highlight / Callout */
     highlight: ({ value }) => {
       const block = value as HighlightBlock;
 
       return (
-        <section
+        <aside
           className={styles.highlight}
           style={{
-            backgroundColor: block.backgroundColor || "#4E8DF7",
+            backgroundColor: block.backgroundColor || "#0284c7",
             color: block.textColor || "#FFFFFF",
           }}
         >
@@ -566,16 +529,23 @@ const components: PortableTextComponents = {
           )}
 
           {block.text && <p className={styles.highlightText}>{block.text}</p>}
-        </section>
+        </aside>
       );
     },
 
-    /* ================================================= */
-    /* SPACING                                           */
-    /* ================================================= */
-
+    /* Medium-style Part Divider / Subtle Spacer */
     spacer: ({ value }) => {
       const block = value as SpacerBlock;
+
+      if (block.showDivider) {
+        return (
+          <div className={styles.mediumDotsDivider} role="separator">
+            <span />
+            <span />
+            <span />
+          </div>
+        );
+      }
 
       const spacerClass =
         block.size === "large"
@@ -584,13 +554,7 @@ const components: PortableTextComponents = {
             ? styles.spacerSmall
             : styles.spacerMedium;
 
-      return (
-        <div
-          className={`${spacerClass} ${
-            block.showDivider ? styles.divider : ""
-          }`}
-        />
-      );
+      return <div className={spacerClass} aria-hidden="true" />;
     },
   },
 };

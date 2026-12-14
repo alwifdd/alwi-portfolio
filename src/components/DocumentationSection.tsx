@@ -1,84 +1,101 @@
-// src/components/DocumentationSection.tsx
-"use client"; // Penting karena menggunakan useState
+"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
-//import Link from "next/link"; // Jika nanti ada halaman "See All Dokumentasi"
+import { FiCalendar, FiMaximize2 } from "react-icons/fi";
+import ScrollReveal from "./ScrollReveal";
+import DocumentationModal from "./DocumentationModal";
+import type { DocumentationViewItem } from "@/sanity/lib/types";
 import styles from "../styles/DocumentationSection.module.css";
-import { documentation, DocumentationItem } from "../data/documentation"; // Impor data dokumentasi
-// UBAH BARIS IMPOR INI: PASTIKAN INI MENGIMPOR MODAL BARU ANDA
-import DocumentationModal from "./DocumentationModal"; // Ini akan mengimpor modal khusus dokumentasi Anda
 
-const DocumentationSection: React.FC = () => {
-  // State untuk mengelola modal
-  const [showModal, setShowModal] = useState(false);
-  const [selectedDoc, setSelectedDoc] = useState<DocumentationItem | null>(
-    null
-  );
+interface DocumentationSectionProps {
+  items: DocumentationViewItem[];
+  heading?: string;
+  subtitle?: string;
+}
 
-  const handleOpenModal = (doc: DocumentationItem) => {
-    setSelectedDoc(doc);
-    setShowModal(true);
-    document.body.style.overflow = "hidden"; // Nonaktifkan scroll body saat modal terbuka
-  };
+const DocumentationSection: React.FC<DocumentationSectionProps> = ({
+  items,
+  heading = "Moments & Activities",
+  subtitle = "Snapshots from speaking sessions, competitions, MC roles, and collaborative learning cohorts.",
+}) => {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
-  const handleCloseModal = () => {
-    setShowModal(false);
-    setSelectedDoc(null);
-    document.body.style.overflow = ""; // Aktifkan kembali scroll body
-  };
+  if (!items || items.length === 0) {
+    return null;
+  }
 
-  // Tampilkan 6 item dokumentasi pertama di halaman utama
-  const displayedDocumentation = documentation.slice(0, 6);
+  const displayedItems = showAll ? items : items.slice(0, 6);
 
   return (
-    <section className={styles.documentationSection}>
+    <section id="documentation" className={styles.documentationSection}>
       <div className="container">
-        <h2 className={styles.sectionTitle}>My Documentation</h2>
+        <ScrollReveal className={styles.sectionHeader}>
+          <span className="section-eyebrow">Community & Speaking</span>
+          <h2 className={styles.sectionTitle}>{heading}</h2>
+          {subtitle && <p className={styles.sectionSubtitle}>{subtitle}</p>}
+        </ScrollReveal>
 
-        {documentation.length > 0 ? (
-          <div className={styles.documentationGrid}>
-            {displayedDocumentation.map((doc) => (
-              <div
-                key={doc.id}
+        <div className={styles.documentationGrid}>
+          {displayedItems.map((doc, index) => (
+            <ScrollReveal key={doc.id} delayMs={(index % 3) * 70}>
+              <button
+                type="button"
                 className={styles.documentationCard}
-                onClick={() => handleOpenModal(doc)} // Klik untuk membuka modal
+                onClick={() => setSelectedIndex(index)}
+                aria-label={`View activity details: ${doc.title}`}
               >
-                <Image
-                  src={doc.image}
-                  alt={doc.title}
-                  width={350} // Ukuran thumbnail
-                  height={250} // Rasio aspek umum foto
-                  style={{ objectFit: "cover" }}
-                  quality={80}
-                  className={styles.documentationThumbnail}
-                />
-                <div className={styles.cardInfo}>
-                  <p className={styles.documentationTitle}>{doc.title}</p>
-                  <p className={styles.documentationMeta}>
-                    {doc.category} - {doc.date}
-                  </p>
+                <div className={styles.imageStage}>
+                  <Image
+                    src={doc.imageUrl}
+                    alt={doc.imageAlt || doc.title}
+                    fill
+                    sizes="(max-width: 680px) 100vw, (max-width: 980px) 50vw, 380px"
+                    className={styles.documentationThumbnail}
+                  />
+                  <span className={styles.categoryBadge}>{doc.category}</span>
+                  <span className={styles.expandBadge} aria-hidden="true">
+                    <FiMaximize2 />
+                  </span>
                 </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className={styles.noDocumentation}>
-            No documentation to display yet.
-          </p>
-        )}
 
-        {/* Jika nanti ada halaman "See All Dokumentasi", tambahkan Link di sini */}
-        {/* <Link href="/documentation" className={`${styles.seeAllButton} btn`}>
-          See All My Documentation
-        </Link> */}
+                <div className={styles.cardInfo}>
+                  <span className={styles.documentationDate}>
+                    <FiCalendar aria-hidden="true" />
+                    {doc.date}
+                  </span>
+                  <h3 className={styles.documentationTitle}>{doc.title}</h3>
+                  {doc.description && (
+                    <p className={styles.documentationPreview}>
+                      {doc.description}
+                    </p>
+                  )}
+                </div>
+              </button>
+            </ScrollReveal>
+          ))}
+        </div>
+
+        {items.length > 6 && (
+          <div className={styles.moreRow}>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setShowAll((prev) => !prev)}
+            >
+              {showAll ? "Show Less" : `View All ${items.length} Moments`}
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Komponen Modal */}
-      {showModal && selectedDoc && (
-        <DocumentationModal // UBAH BARIS INI: PASTIKAN INI MENGGUNAKAN MODAL BARU
-          doc={selectedDoc} // Langsung passing objek 'doc' tanpa pemetaan
-          onClose={handleCloseModal}
+      {selectedIndex !== null && items[selectedIndex] && (
+        <DocumentationModal
+          items={items}
+          activeIndex={selectedIndex}
+          onChangeIndex={(next) => setSelectedIndex(next)}
+          onClose={() => setSelectedIndex(null)}
         />
       )}
     </section>

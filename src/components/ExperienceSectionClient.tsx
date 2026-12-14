@@ -32,10 +32,14 @@ export interface ExperienceViewModel {
 
 interface ExperienceSectionClientProps {
   experiences: ExperienceViewModel[];
+  heading?: string;
+  subtitle?: string;
 }
 
 const ExperienceSectionClient: React.FC<ExperienceSectionClientProps> = ({
   experiences,
+  heading = "Experience",
+  subtitle = "A timeline of the places, programs, and roles that shaped how I work and learn.",
 }) => {
   const [activeId, setActiveId] = useState(experiences[0]?.id ?? "");
 
@@ -182,14 +186,13 @@ const ExperienceSectionClient: React.FC<ExperienceSectionClientProps> = ({
     <section id="experience" className={styles.experienceSection}>
       <div className="container">
         <div className={styles.sectionHeading}>
-          <span className={styles.sectionEyebrow}>My Journey</span>
+          <span className="section-eyebrow">My Journey</span>
 
-          <h2 className={styles.sectionTitle}>Experience</h2>
+          <h2 className={styles.sectionTitle}>{heading}</h2>
 
-          <p className={styles.sectionDescription}>
-            A timeline of the places, programs, and roles that shaped how I work
-            and learn.
-          </p>
+          {subtitle && (
+            <p className={styles.sectionDescription}>{subtitle}</p>
+          )}
         </div>
 
         <div className={styles.experienceWorkspace}>

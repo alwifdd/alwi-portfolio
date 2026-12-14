@@ -32,10 +32,12 @@ interface Project {
   slug: string;
   shortDescription?: string;
   category?: string;
+  categories?: string[];
   year?: string;
   role?: string;
   duration?: string;
   thumbnail?: unknown;
+  cardColor?: string | null;
   cardBackgroundColor?: string | null;
   technologies?: string[];
   githubUrl?: string | null;
@@ -54,9 +56,11 @@ interface ProjectPageProps {
 // =====================================================
 
 const getProject = cache(async (slug: string) => {
-  return client.fetch<Project | null>(projectBySlugQuery, {
-    slug,
-  });
+  return client.fetch<Project | null>(
+    projectBySlugQuery,
+    { slug },
+    { next: { revalidate: 60 } },
+  );
 });
 
 // =====================================================
@@ -154,11 +158,16 @@ export default async function ProjectStudyCasePage({
       {/* ============================================ */}
 
       <header className={styles.studyCaseHeader}>
-        <Link href="/#selected-work" className={styles.backLink}>
-          <FiArrowLeft className={styles.backArrow} aria-hidden="true" />
+        <div className={styles.studyCaseNavPill}>
+          <Link href="/#selected-work" className={styles.backLink}>
+            <FiArrowLeft className={styles.backArrow} aria-hidden="true" />
+            <span>Back to Selected Work</span>
+          </Link>
 
-          <span>Back to my work</span>
-        </Link>
+          <Link href="/projects" className={styles.allProjectsLink}>
+            All Projects
+          </Link>
+        </div>
       </header>
 
       {/* ============================================ */}
@@ -176,11 +185,16 @@ export default async function ProjectStudyCasePage({
           {/* ======================================== */}
 
           <div className={styles.heroContent}>
-            {project.category && (
-              <span className={styles.category}>
-                {project.category.replaceAll("-", " ")}
+            {(project.categories && project.categories.length > 0
+              ? project.categories
+              : project.category
+                ? [project.category]
+                : []
+            ).map((cat) => (
+              <span key={cat} className={styles.category} style={{ marginRight: 8 }}>
+                {cat.replaceAll("-", " ")}
               </span>
-            )}
+            ))}
 
             <h1 className={styles.title}>{project.title}</h1>
 
@@ -264,7 +278,8 @@ export default async function ProjectStudyCasePage({
             <div
               className={styles.heroImageBox}
               style={{
-                backgroundColor: project.cardBackgroundColor || "#4E8DF7",
+                backgroundColor:
+                  project.cardColor || project.cardBackgroundColor || "#38bdf8",
               }}
             >
               <Image

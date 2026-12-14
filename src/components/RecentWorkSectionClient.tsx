@@ -3,188 +3,188 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Slider from "react-slick";
-
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-
+import { FiArrowRight, FiArrowUpRight, FiGithub } from "react-icons/fi";
+import ScrollReveal from "./ScrollReveal";
+import type { EnhancedProjectItem } from "./RecentWorkSection";
 import styles from "../styles/RecentWorkSection.module.css";
-import type { ProjectItem } from "../data/projects";
 
 interface RecentWorkSectionClientProps {
-  projects: ProjectItem[];
+  projects: EnhancedProjectItem[];
+  heading?: string;
+  subtitle?: string;
+}
+
+function formatCategoryLabel(cat: string) {
+  switch (cat) {
+    case "ai-ml":
+      return "AI / ML";
+    case "data":
+      return "Data";
+    case "web":
+      return "Web";
+    case "ui-ux":
+      return "UI / UX";
+    default:
+      return cat;
+  }
 }
 
 const RecentWorkSectionClient: React.FC<RecentWorkSectionClientProps> = ({
   projects,
+  heading = "Selected Work",
+  subtitle,
 }) => {
-  const isOdd = (index: number) => (index + 1) % 2 !== 0;
-
-  const sliderSettings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 3000,
-    arrows: false,
-    fade: true,
-    cssEase: "linear",
-  };
+  if (!projects || projects.length === 0) {
+    return null;
+  }
 
   return (
     <section id="selected-work" className={styles.recentWorkSection}>
       <div className="container">
-        {/* ========================================== */}
-        {/* SECTION TITLE                              */}
-        {/* ========================================== */}
-
-        <h2 className={styles.sectionTitle}>Selected Work</h2>
-
-        {/* ========================================== */}
-        {/* PROJECTS                                   */}
-        {/* ========================================== */}
+        <ScrollReveal className={styles.sectionHeader}>
+          <span className="section-eyebrow">Featured Case Studies</span>
+          <h2 className={styles.sectionTitle}>{heading}</h2>
+          {subtitle && <p className={styles.sectionSubtitle}>{subtitle}</p>}
+        </ScrollReveal>
 
         <div className={styles.projectsContainer}>
-          {projects.map((project, index) => (
-            <div
-              key={project.id}
-              className={`${styles.projectRow} ${
-                isOdd(index) ? styles.oddRow : styles.evenRow
-              }`}
-            >
-              {/* ==================================== */}
-              {/* PROJECT IMAGE                        */}
-              {/* ==================================== */}
+          {projects.map((project, index) => {
+            const isOdd = (index + 1) % 2 !== 0;
 
-              <div
-                className={styles.projectImageColumn}
-                style={{
-                  backgroundColor: project.bgColor || "#4E8DF7",
-                }}
-              >
-                {/* Background pattern */}
-
-                <div
-                  className={styles.projectWavePattern}
-                  style={{
-                    backgroundImage: `url("${project.patternBg}")`,
-                  }}
-                />
-
-                {/* Clickable project image */}
-
-                <Link
-                  href={project.studyCaseLink}
-                  className={styles.projectImageLink}
+            return (
+              <ScrollReveal key={project.id} delayMs={index * 80}>
+                <article
+                  className={`${styles.projectRow} ${
+                    isOdd ? styles.oddRow : styles.evenRow
+                  }`}
                 >
-                  <div className={styles.mockupSliderContainer}>
-                    {project.screenshots.length > 0 ? (
-                      <Slider {...sliderSettings}>
-                        {project.screenshots.map(
-                          (screenshot, screenshotIndex) => (
-                            <div
-                              key={screenshotIndex}
-                              className={styles.screenshotSlide}
-                            >
-                              <Image
-                                src={screenshot}
-                                alt={`Screenshot ${project.name} ${
-                                  screenshotIndex + 1
-                                }`}
-                                width={
-                                  project.mockupType === "mobile" ? 300 : 600
-                                }
-                                height={
-                                  project.mockupType === "mobile" ? 600 : 400
-                                }
-                                style={{
-                                  objectFit: "contain",
-                                }}
-                              />
-                            </div>
-                          ),
+                  {/* PROJECT VISUAL STAGE */}
+                  <div
+                    className={styles.projectImageColumn}
+                    style={{
+                      backgroundColor: project.bgColor || "#38bdf8",
+                    }}
+                  >
+                    <div
+                      className={styles.projectWavePattern}
+                      style={{
+                        backgroundImage: `url("${project.patternBg}")`,
+                      }}
+                    />
+
+                    <Link
+                      href={project.studyCaseLink}
+                      className={styles.projectImageLink}
+                      aria-label={`Read ${project.name} case study`}
+                    >
+                      <div className={styles.mockupStage}>
+                        {project.screenshots.length > 0 ? (
+                          <Image
+                            src={project.screenshots[0]}
+                            alt={`${project.name} preview`}
+                            width={
+                              project.mockupType === "mobile" ? 360 : 880
+                            }
+                            height={
+                              project.mockupType === "mobile" ? 640 : 560
+                            }
+                            className={styles.screenshotImg}
+                          />
+                        ) : (
+                          <div className={styles.placeholderMockup}>
+                            {project.name}
+                          </div>
                         )}
-                      </Slider>
-                    ) : (
-                      <div className={styles.placeholderMockup}>
-                        No Images Available
+                      </div>
+
+                      <span className={styles.cornerGlassBadge}>
+                        <span>Case Study</span>
+                        <FiArrowUpRight />
+                      </span>
+                    </Link>
+                  </div>
+
+                  {/* PROJECT CONTENT */}
+                  <div className={styles.projectContentColumn}>
+                    <div className={styles.metaRow}>
+                      {project.categories &&
+                        project.categories.map((cat) => (
+                          <span key={cat} className={styles.categoryChip}>
+                            {formatCategoryLabel(cat)}
+                          </span>
+                        ))}
+
+                      {project.year && (
+                        <span className={styles.yearChip}>{project.year}</span>
+                      )}
+                    </div>
+
+                    <h3 className={styles.projectName}>{project.name}</h3>
+
+                    {project.role && (
+                      <p className={styles.projectRole}>{project.role}</p>
+                    )}
+
+                    <p className={styles.projectDescription}>
+                      {project.description}
+                    </p>
+
+                    {project.technologies.length > 0 && (
+                      <div className={styles.projectTechs}>
+                        {project.technologies.map((tech, techIdx) => (
+                          <span key={techIdx} className={styles.techTag}>
+                            {tech}
+                          </span>
+                        ))}
                       </div>
                     )}
+
+                    <div className={styles.cardActions}>
+                      <Link
+                        href={project.studyCaseLink}
+                        className={styles.studyCaseButton}
+                      >
+                        <span>Read Study Case</span>
+                        <FiArrowRight className={styles.btnArrow} />
+                      </Link>
+
+                      {project.demoLink && (
+                        <a
+                          href={project.demoLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.actionPill}
+                        >
+                          <span>Live Demo</span>
+                          <FiArrowUpRight />
+                        </a>
+                      )}
+
+                      {project.githubLink && (
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.actionPill}
+                        >
+                          <FiGithub />
+                          <span>GitHub</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </Link>
-              </div>
-
-              {/* ==================================== */}
-              {/* PROJECT CONTENT                      */}
-              {/* ==================================== */}
-
-              <div className={styles.projectContentColumn}>
-                <h3 className={styles.projectName}>{project.name}</h3>
-
-                <p className={styles.projectDescription}>
-                  {project.description}
-                </p>
-
-                {/* ================================== */}
-                {/* TECHNOLOGIES                       */}
-                {/* ================================== */}
-
-                <div className={styles.projectTechs}>
-                  {project.technologies.map((technology, techIndex) => (
-                    <span key={techIndex} className={styles.techTag}>
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-
-                {/* ================================== */}
-                {/* ACTIONS                            */}
-                {/* ================================== */}
-
-                <div className={styles.cardActions}>
-                  <Link
-                    href={project.studyCaseLink}
-                    className={styles.studyCaseButton}
-                  >
-                    Show Study Case
-                  </Link>
-
-                  {project.githubLink && (
-                    <a
-                      href={project.githubLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.actionLink}
-                    >
-                      GitHub
-                    </a>
-                  )}
-
-                  {project.demoLink && (
-                    <a
-                      href={project.demoLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.actionLink}
-                    >
-                      Live Demo
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
+                </article>
+              </ScrollReveal>
+            );
+          })}
         </div>
 
-        {/* ========================================== */}
-        {/* VIEW ALL                                   */}
-        {/* ========================================== */}
-
-        <Link href="/projects" className={`${styles.seeAllButton} btn`}>
-          View All Projects
-        </Link>
+        <div className={styles.viewAllRow}>
+          <Link href="/projects" className="btn">
+            <span>View All Projects</span>
+            <FiArrowRight aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );

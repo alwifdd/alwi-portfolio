@@ -1,274 +1,369 @@
 /* src/styles/Header.module.css */
 
-/* ================================================= */
-/* HEADER                                            */
-/* ================================================= */
-
-.headerContainer {
-  position: absolute;
-
+.navbarOuter {
+  position: fixed;
   top: 0;
   left: 0;
-
   width: 100%;
-
-  z-index: 1000;
-
-  background: rgba(255, 255, 255, 0.88);
-
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-
-  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
-
-  border-radius: 0 0 34px 34px;
-
-  box-shadow:
-    0 10px 35px rgba(0, 0, 0, 0.055),
-    0 2px 8px rgba(0, 0, 0, 0.025);
-}
-
-/* ================================================= */
-/* HEADER CONTENT                                    */
-/* ================================================= */
-
-.header {
-  width: 100%;
-
-  padding: 25px clamp(32px, 6vw, 100px);
-
+  z-index: 1100;
+  padding: 20px 16px 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-
-  box-sizing: border-box;
+  pointer-events: none;
+  transition: padding 0.4s var(--ease-out-expo);
 }
 
-/* ================================================= */
-/* LOGO                                              */
-/* ================================================= */
+.scrolled {
+  padding-top: 12px;
+}
 
+/* Floating Pill Glass Container */
+.navPill {
+  pointer-events: auto;
+  width: min(1080px, 100%);
+  min-height: 60px;
+  padding: 8px 10px 8px 22px;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 12px 34px -10px rgba(12, 53, 106, 0.08),
+    0 2px 8px rgba(14, 165, 233, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+
+  transition:
+    background 0.35s var(--ease-out-expo),
+    border-color 0.35s var(--ease-out-expo),
+    box-shadow 0.35s var(--ease-out-expo),
+    transform 0.35s var(--ease-out-expo);
+}
+
+.scrolled .navPill {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(186, 226, 253, 0.82);
+  box-shadow:
+    0 18px 44px -12px rgba(12, 62, 126, 0.14),
+    0 4px 12px rgba(14, 165, 233, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+/* Signature Monogram Logo */
 .logo {
   display: inline-flex;
   align-items: baseline;
-
-  font-size: 2.45rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.78rem;
   font-weight: 800;
-
   line-height: 1;
-
-  letter-spacing: -0.05em;
-
+  letter-spacing: -0.055em;
   text-decoration: none;
+  padding: 4px 2px;
 }
 
-/* Huruf A benar-benar diam */
-
-.logoH {
+.logoLetter {
   display: inline-block;
-
-  color: var(--primary-color);
+  background: linear-gradient(135deg, var(--blue-600) 0%, var(--electric-blue) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-
-/* ================================================= */
-/* ANIMATED DOT                                      */
-/* ================================================= */
 
 .logoDot {
   display: inline-block;
-
-  margin-left: 3px;
-
-  color: #ffc700;
-
+  margin-left: 2px;
+  color: var(--spark-yellow);
   transform-origin: center bottom;
-
-  /*
-    Main sekali saat element muncul.
-    Element akan di-remount ketika kembali ke atas.
-  */
-  animation: dotHello 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: dotHello 0.78s cubic-bezier(0.2, 0.85, 0.2, 1) both;
 }
 
 @keyframes dotHello {
   0% {
     transform: translateY(0) scale(1);
   }
-
   28% {
-    transform: translateY(-9px) scale(1.22);
+    transform: translateY(-8px) scale(1.24);
   }
-
-  48% {
-    transform: translateY(1px) scale(0.96);
+  50% {
+    transform: translateY(1px) scale(0.95);
   }
-
-  65% {
-    transform: translateY(-4px) scale(1.1);
+  70% {
+    transform: translateY(-3px) scale(1.08);
   }
-
-  82% {
-    transform: translateY(0) scale(0.98);
-  }
-
   100% {
     transform: translateY(0) scale(1);
   }
 }
 
-/* Logo tetap clean saat hover */
-
-.logo:hover {
-  text-decoration: none;
-}
-
-/* ================================================= */
-/* DOWNLOAD CV                                       */
-/* ================================================= */
-
-.downloadCvLink {
-  position: relative;
-
-  display: inline-flex;
-
+/* Desktop Section Links */
+.desktopNav {
+  display: flex;
   align-items: center;
   justify-content: center;
+  gap: 4px;
+}
 
-  min-height: 44px;
+.navLink {
+  position: relative;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-700);
+  white-space: nowrap;
+  transition:
+    color 0.25s var(--ease-out-expo),
+    background 0.25s var(--ease-out-expo),
+    box-shadow 0.25s var(--ease-out-expo);
+}
 
-  padding: 10px 18px;
+.navLink:hover {
+  color: var(--blue-600);
+  background: rgba(14, 165, 233, 0.08);
+}
 
-  color: var(--primary-color);
+.navLinkActive {
+  color: var(--electric-blue-deep);
+  background: linear-gradient(
+    135deg,
+    rgba(224, 242, 254, 0.95) 0%,
+    rgba(186, 230, 253, 0.72) 100%
+  );
+  box-shadow:
+    0 2px 10px -2px rgba(14, 165, 233, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
 
-  background: transparent;
+.navLinkActive:hover {
+  color: var(--electric-blue-deep);
+  background: linear-gradient(
+    135deg,
+    rgba(224, 242, 254, 1) 0%,
+    rgba(186, 230, 253, 0.82) 100%
+  );
+}
 
-  border: 1px solid transparent;
+/* Right Action Area */
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
+.cvButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
   border-radius: 999px;
 
-  font-size: 1.08rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.86rem;
   font-weight: 700;
-
-  line-height: 1;
-
-  letter-spacing: -0.015em;
-
-  text-decoration: none;
-
-  transform-origin: center;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--blue-500) 0%, var(--electric-blue) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 8px 22px -6px rgba(37, 99, 235, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 
   transition:
-    color 0.3s ease,
-    background 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.35s ease;
+    transform 0.3s var(--ease-out-expo),
+    box-shadow 0.3s var(--ease-out-expo),
+    filter 0.25s ease;
 }
 
-.downloadCvLink:hover {
+.cvButton:hover {
   color: #ffffff;
-
-  background: var(--primary-color);
-
-  border-color: rgba(0, 123, 255, 0.2);
-
-  transform: translateY(-3px) scale(1.07);
-
+  transform: translateY(-1.5px);
   box-shadow:
-    0 13px 30px rgba(0, 123, 255, 0.2),
-    0 4px 10px rgba(0, 123, 255, 0.12);
-
-  text-decoration: none;
+    0 12px 28px -6px rgba(37, 99, 235, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  filter: brightness(1.04);
 }
 
-.downloadCvLink:active {
-  transform: translateY(-1px) scale(0.97);
-
-  box-shadow: 0 7px 16px rgba(0, 123, 255, 0.16);
+.cvButton:active {
+  transform: translateY(0) scale(0.975);
 }
 
-/* ================================================= */
-/* TABLET / MOBILE                                   */
-/* ================================================= */
-
-@media (max-width: 768px) {
-  .headerContainer {
-    border-radius: 0 0 26px 26px;
-  }
-
-  .header {
-    padding: 20px 24px;
-  }
-
-  .logo {
-    font-size: 1.95rem;
-  }
-
-  .downloadCvLink {
-    min-height: 40px;
-
-    padding: 9px 14px;
-
-    font-size: 0.94rem;
-  }
+.cvIcon {
+  font-size: 0.96rem;
+  transition: transform 0.25s var(--ease-out-expo);
 }
 
-/* ================================================= */
-/* SMALL MOBILE                                      */
-/* ================================================= */
+.cvButton:hover .cvIcon {
+  transform: translateY(1.5px);
+}
+
+/* Mobile Menu Button */
+.menuToggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 165, 233, 0.16);
+  background: rgba(240, 248, 255, 0.85);
+  color: var(--ink-800);
+  font-size: 1.2rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.menuToggle:hover {
+  background: rgba(224, 242, 254, 0.96);
+  color: var(--electric-blue);
+}
+
+/* Mobile Glass Drawer */
+.mobileDropdown {
+  pointer-events: none;
+  width: min(520px, 100%);
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 24px 60px -12px rgba(12, 53, 106, 0.18),
+    0 4px 16px rgba(14, 165, 233, 0.08);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px) scale(0.98);
+  transform-origin: top center;
+  transition:
+    opacity 0.28s var(--ease-out-expo),
+    transform 0.32s var(--ease-out-expo),
+    visibility 0.28s ease;
+}
+
+.mobileDropdownOpen {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.mobileNavList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-800);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.mobileNavLink:hover {
+  background: rgba(14, 165, 233, 0.08);
+  color: var(--blue-600);
+}
+
+.mobileNavLinkActive {
+  background: rgba(224, 242, 254, 0.9);
+  color: var(--electric-blue-deep);
+}
+
+.activeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--electric-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.mobileCvLink {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-radius: 999px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--blue-500) 0%, var(--electric-blue) 100%);
+  box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.38);
+}
+
+@media (max-width: 900px) {
+  .navPill {
+    grid-template-columns: 1fr auto;
+    padding: 8px 8px 8px 20px;
+  }
+
+  .desktopNav {
+    display: none;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+}
 
 @media (max-width: 480px) {
-  .headerContainer {
-    border-radius: 0 0 22px 22px;
+  .navbarOuter {
+    padding: 12px 12px 0;
   }
 
-  .header {
-    padding: 17px 18px;
-  }
-
-  .logo {
-    font-size: 1.75rem;
-  }
-
-  .downloadCvLink {
-    min-height: 38px;
-
-    padding: 8px 12px;
-
-    font-size: 0.86rem;
-  }
-}
-
-/* ================================================= */
-/* VERY SMALL MOBILE                                 */
-/* ================================================= */
-
-@media (max-width: 360px) {
-  .header {
-    padding: 15px;
+  .navPill {
+    min-height: 54px;
+    padding: 6px 6px 6px 18px;
   }
 
   .logo {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
   }
 
-  .downloadCvLink {
-    padding: 7px 10px;
-
-    font-size: 0.8rem;
+  .cvButton {
+    display: none;
   }
 }
-
-/* ================================================= */
-/* REDUCED MOTION                                    */
-/* ================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .logoDot {
     animation: none;
   }
 
-  .downloadCvLink {
+  .navbarOuter,
+  .navPill,
+  .navLink,
+  .cvButton,
+  .mobileDropdown {
     transition: none;
   }
 }

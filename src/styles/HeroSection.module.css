@@ -1,345 +1,317 @@
 /* src/styles/HeroSection.module.css */
 
-/* ================================================= */
-/* HERO                                              */
-/* ================================================= */
-
 .heroSection {
   position: relative;
-
   width: 100%;
   min-height: 100svh;
-
-  box-sizing: border-box;
-
-  padding: 145px 20px 90px;
-
+  padding: 136px 20px 76px;
   display: flex;
   align-items: center;
   justify-content: center;
-
   text-align: center;
-
   overflow: hidden;
-
-  /*
-    Clean base.
-    Tidak ada grid.
-    Tidak ada bubble statis.
-  */
-  background: #ffffff;
-
   isolation: isolate;
 }
 
-/* ================================================= */
-/* ANIMATED AMBIENT GRADIENT                         */
-/* ================================================= */
-
-.heroSection::before {
-  content: "";
-
-  position: absolute;
-
-  top: -28%;
-  left: -15%;
-
-  width: 130%;
-  height: 100%;
-
-  z-index: 0;
-
-  pointer-events: none;
-
-  background:
-    radial-gradient(
-      ellipse at 22% 28%,
-      rgba(255, 199, 0, 0.055) 0%,
-      rgba(255, 199, 0, 0.018) 20%,
-      transparent 43%
-    ),
-    radial-gradient(
-      ellipse at 78% 30%,
-      rgba(0, 123, 255, 0.075) 0%,
-      rgba(0, 123, 255, 0.022) 22%,
-      transparent 46%
-    ),
-    radial-gradient(
-      ellipse at 62% 58%,
-      rgba(137, 92, 246, 0.025) 0%,
-      transparent 40%
-    );
-
-  filter: blur(58px);
-
-  opacity: 0.65;
-
-  /*
-    Penting:
-    gradient menghilang sebelum sampai
-    bagian bawah Hero.
-  */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    black 48%,
-    rgba(0, 0, 0, 0.55) 68%,
-    transparent 92%
-  );
-
-  mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    black 48%,
-    rgba(0, 0, 0, 0.55) 68%,
-    transparent 92%
-  );
-
-  animation: ambientGradientMove 18s ease-in-out infinite alternate;
-
-  will-change: transform;
-}
-
-/* ================================================= */
-/* BOTTOM HERO                                       */
-/* ================================================= */
-
-.heroSection::after {
-  /*
-    Jangan kasih grey fade lagi.
-    Bagian bawah Hero pure white.
-  */
-  display: none;
-}
-/* ================================================= */
-/* HERO -> NEXT SECTION TRANSITION                   */
-/* ================================================= */
-
-.heroSection::after {
-  content: "";
-
-  position: absolute;
-
-  left: 0;
-  bottom: 0;
-
-  width: 100%;
-  height: 28%;
-
-  z-index: 1;
-
-  pointer-events: none;
-
-  /*
-    Bagian bawah perlahan masuk ke tone
-    yang nanti dipakai Selected Work.
-
-    Jadi masih terasa page berbeda,
-    tapi peralihannya tidak patah.
-  */
-  background: linear-gradient(
-    to bottom,
-    rgba(251, 252, 254, 0) 0%,
-    rgba(249, 250, 252, 0.38) 38%,
-    rgba(247, 248, 250, 0.76) 75%,
-    rgba(247, 248, 250, 0.96) 100%
-  );
-}
-
-@keyframes ambientGradientMove {
-  0% {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-  }
-
-  35% {
-    transform: translate3d(2%, 1.5%, 0) scale(1.025);
-  }
-
-  70% {
-    transform: translate3d(-1%, 2.5%, 0) scale(1.045);
-  }
-
-  100% {
-    transform: translate3d(2.5%, -1%, 0) scale(1.02);
-  }
-}
-
-/* ================================================= */
-/* HERO CONTENT                                      */
-/* ================================================= */
-
 .heroContent {
   position: relative;
-
-  z-index: 3;
-
+  z-index: 2;
   width: 100%;
-  max-width: 920px;
-
-  /*
-    Naik sedikit secara visual
-    supaya balance dengan header.
-  */
-  transform: translateY(-25px);
-}
-
-/* ================================================= */
-/* TITLE                                             */
-/* ================================================= */
-
-.heroTitle {
-  position: relative;
-
-  margin: 30px 0 24px;
-
-  color: var(--text-color);
-
-  font-size: clamp(3.8rem, 6vw, 5.6rem);
-  font-weight: 700;
-
-  line-height: 1;
-
-  letter-spacing: -0.055em;
-
-  transition:
-    transform 0.35s ease,
-    letter-spacing 0.35s ease;
-}
-
-.alwiText {
-  display: inline-block;
-
-  transition:
-    color 0.35s ease,
-    transform 0.35s ease,
-    text-shadow 0.35s ease;
-}
-
-.heroTitle:hover {
-  transform: scale(1.025);
-}
-
-.heroTitle:hover .alwiText {
-  color: var(--primary-color);
-
-  transform: scale(1.05);
-
-  text-shadow: 0 10px 30px rgba(0, 123, 255, 0.14);
-}
-
-/* ================================================= */
-/* DESCRIPTION                                       */
-/* ================================================= */
-
-.heroDescription {
-  position: relative;
-
-  z-index: 3;
-
-  max-width: 720px;
-
+  max-width: 880px;
   margin: 0 auto;
-
-  color: var(--secondary-color);
-
-  font-size: 1.15rem;
-
-  line-height: 1.8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: heroReveal 0.85s var(--ease-out-expo) both;
 }
 
-/* ================================================= */
-/* FRIENDLY MICROCOPY                                */
-/* ================================================= */
-
-.heroMicrocopy {
-  position: relative;
-
-  z-index: 3;
-
-  margin: 24px auto 0;
-
-  color: var(--primary-color);
-
-  font-size: 0.93rem;
-  font-weight: 600;
-
-  letter-spacing: -0.015em;
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-/* ================================================= */
-/* SCROLL BUTTON                                     */
-/* ================================================= */
-
-.scrollIndicator {
-  position: relative;
-
-  z-index: 5;
-
+/* Glass Availability Badge */
+.statusPill {
   display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px;
+  margin-bottom: 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 10px 28px -8px rgba(14, 116, 214, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+}
 
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.statusOnline {
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+.statusBusy {
+  background: #f59e0b;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.28);
+  }
+}
+
+.statusText {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-800);
+}
+
+/* Display Title */
+.heroTitle {
+  margin: 0 0 14px;
+  font-size: clamp(3.1rem, 6.8vw, 5.65rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  color: var(--ink-900);
+}
+
+.nameHighlight {
+  display: inline-block;
+  background: linear-gradient(
+    130deg,
+    #0284c7 0%,
+    #2563eb 52%,
+    #06b6d4 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: transform 0.35s var(--ease-out-expo), filter 0.35s ease;
+}
+
+.heroTitle:hover .nameHighlight {
+  transform: translateY(-2px) scale(1.02);
+  filter: drop-shadow(0 12px 26px rgba(14, 165, 233, 0.22));
+}
+
+.nameSpark {
+  color: var(--spark-yellow);
+  -webkit-text-fill-color: var(--spark-yellow);
+}
+
+/* Role Focus Line */
+.roleTagline {
+  margin: 0 0 22px;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(0.86rem, 1.4vw, 1.02rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--blue-600);
+}
+
+/* Description */
+.heroDescription {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.78;
+  color: var(--ink-700);
+}
+
+/* Friendly Microcopy */
+.heroMicrocopy {
+  margin: 18px auto 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--electric-blue);
+  letter-spacing: -0.01em;
+}
+
+/* CTAs */
+.ctaRow {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  gap: 12px;
+}
 
-  margin-top: 22px;
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--blue-500) 0%, var(--electric-blue) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 14px 32px -8px rgba(37, 99, 235, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition:
+    transform 0.3s var(--ease-out-expo),
+    box-shadow 0.3s var(--ease-out-expo),
+    filter 0.25s ease;
+}
 
-  padding: 0;
+.primaryCta:hover {
+  color: #ffffff;
+  transform: translateY(-2.5px);
+  box-shadow:
+    0 20px 40px -8px rgba(37, 99, 235, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  filter: brightness(1.03);
+}
 
-  background: transparent;
+.ctaIcon {
+  transition: transform 0.28s var(--ease-out-expo);
+}
 
-  border: none;
-  border-radius: 50%;
+.primaryCta:hover .ctaIcon {
+  transform: translateX(3px);
+}
 
-  text-decoration: none;
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink-800);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 10px 26px -8px rgba(12, 53, 106, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    transform 0.3s var(--ease-out-expo),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
 
-  cursor: pointer;
+.secondaryCta:hover {
+  color: var(--electric-blue-deep);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(125, 211, 252, 0.85);
+  transform: translateY(-2px);
+}
+
+.ctaIconSecondary {
+  font-size: 0.95rem;
+  color: var(--blue-600);
+}
+
+/* Quick Highlights Strip */
+.statsStrip {
+  margin-top: 38px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.statPill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 8px 22px -8px rgba(12, 53, 106, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.statValue {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--electric-blue-deep);
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-500);
+}
+
+/* Scroll Cue */
+.scrollCue {
+  margin-top: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .scrollButton {
-  width: 48px;
-  height: 48px;
-
+  width: 44px;
+  height: 44px;
   display: flex;
-
   align-items: center;
   justify-content: center;
-
-  color: var(--primary-color);
-
-  background: rgba(255, 255, 255, 0.76);
-
-  border: 1px solid rgba(0, 123, 255, 0.12);
   border-radius: 50%;
-
-  font-size: 1.3rem;
-
-  backdrop-filter: blur(14px) saturate(150%);
-
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-
+  color: var(--blue-600);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    0 10px 30px rgba(0, 123, 255, 0.085),
-    inset 0 0 16px rgba(255, 255, 255, 0.96);
-
-  animation: scrollFloat 1.8s ease-in-out infinite;
-
+    0 10px 26px -6px rgba(14, 165, 233, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: scrollFloat 2.1s ease-in-out infinite;
   transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
-.scrollIndicator:hover {
-  text-decoration: none;
-}
-
-.scrollIndicator:hover .scrollButton {
-  background: rgba(255, 255, 255, 0.98);
-
-  border-color: rgba(0, 123, 255, 0.24);
-
-  box-shadow:
-    0 15px 38px rgba(0, 123, 255, 0.15),
-    inset 0 0 18px rgba(255, 255, 255, 1);
+.scrollCue:hover .scrollButton {
+  background: #ffffff;
+  color: var(--electric-blue);
 }
 
 @keyframes scrollFloat {
@@ -347,277 +319,64 @@
   100% {
     transform: translateY(0);
   }
-
   50% {
-    transform: translateY(7px);
+    transform: translateY(6px);
   }
 }
-
-/* ================================================= */
-/* TABLET                                            */
-/* ================================================= */
-
-@media (max-width: 1024px) {
-  .heroSection {
-    min-height: 100svh;
-
-    padding: 130px 30px 65px;
-  }
-
-  .heroContent {
-    max-width: 780px;
-
-    transform: translateY(-10px);
-  }
-
-  .heroTitle {
-    font-size: clamp(3.4rem, 7vw, 4.6rem);
-  }
-
-  .heroDescription {
-    max-width: 650px;
-
-    font-size: 1.02rem;
-  }
-
-  .heroSection::before {
-    inset: -42%;
-
-    opacity: 0.62;
-
-    filter: blur(58px);
-  }
-
-  .heroSection::after {
-    height: 25%;
-  }
-}
-
-/* ================================================= */
-/* MOBILE                                            */
-/* ================================================= */
 
 @media (max-width: 768px) {
   .heroSection {
-    width: 100%;
-
-    min-height: 100svh;
-
-    padding: 120px 24px 45px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    cursor: auto;
-
-    /*
-      Mobile lebih clean.
-      Efek gradient tetap ada tapi lebih tipis.
-    */
-    background: #ffffff;
+    padding: 118px 18px 60px;
   }
 
-  .heroSection::before {
-    inset: -55%;
-
-    opacity: 0.48;
-
-    filter: blur(65px);
-
-    animation-duration: 22s;
+  .statusPill {
+    padding: 7px 14px;
+    margin-bottom: 20px;
   }
 
-  .heroSection::after {
-    height: 22%;
-
-    background: linear-gradient(
-      to bottom,
-      rgba(251, 252, 254, 0) 0%,
-      rgba(249, 250, 252, 0.34) 45%,
-      rgba(247, 248, 250, 0.9) 100%
-    );
-  }
-
-  .heroContent {
-    width: 100%;
-    max-width: 520px;
-
-    transform: translateY(-20px);
-  }
-
-  .heroTitle {
-    margin: 22px auto 18px;
-
-    font-size: clamp(2.75rem, 10vw, 3.4rem);
-
-    line-height: 1.02;
-
-    letter-spacing: -0.05em;
+  .statusText {
+    font-size: 0.74rem;
   }
 
   .heroDescription {
-    max-width: 500px;
-
-    margin: 0 auto;
-
-    font-size: 0.94rem;
-
-    line-height: 1.65;
+    font-size: 0.96rem;
+    line-height: 1.7;
   }
 
-  .heroMicrocopy {
-    max-width: 360px;
-
-    margin: 18px auto 0;
-
-    font-size: 0.81rem;
-
-    line-height: 1.5;
+  .statsStrip {
+    margin-top: 28px;
+    gap: 8px;
   }
 
-  .scrollIndicator {
-    margin-top: 18px;
+  .statPill {
+    padding: 8px 14px;
   }
 
-  .scrollButton {
-    width: 43px;
-    height: 43px;
-
-    font-size: 1.05rem;
-  }
-}
-
-/* ================================================= */
-/* SMALL MOBILE                                      */
-/* ================================================= */
-
-@media (max-width: 480px) {
-  .heroSection {
-    min-height: 100svh;
-
-    padding: 112px 20px 38px;
+  .statValue {
+    font-size: 0.86rem;
   }
 
-  .heroSection::before {
-    opacity: 0.4;
-
-    filter: blur(72px);
-  }
-
-  .heroSection::after {
-    height: 20%;
-  }
-
-  .heroContent {
-    width: 100%;
-
-    max-width: 360px;
-
-    transform: translateY(-14px);
-  }
-
-  .heroTitle {
-    margin: 20px auto 17px;
-
-    font-size: clamp(2.4rem, 10.8vw, 2.75rem);
-
-    line-height: 1.03;
-
-    letter-spacing: -0.05em;
-
-    white-space: nowrap;
-  }
-
-  .heroDescription {
-    max-width: 340px;
-
-    font-size: 0.87rem;
-
-    line-height: 1.62;
-  }
-
-  .heroMicrocopy {
-    max-width: 310px;
-
-    margin-top: 17px;
-
+  .statLabel {
     font-size: 0.76rem;
   }
-
-  .scrollIndicator {
-    margin-top: 17px;
-  }
-
-  .scrollButton {
-    width: 41px;
-    height: 41px;
-
-    font-size: 1rem;
-  }
 }
 
-/* ================================================= */
-/* VERY SMALL MOBILE                                 */
-/* ================================================= */
-
-@media (max-width: 360px) {
-  .heroSection {
-    min-height: 100svh;
-
-    padding: 105px 17px 34px;
+@media (max-width: 480px) {
+  .ctaRow {
+    width: 100%;
+    flex-direction: column;
   }
 
-  .heroSection::before {
-    opacity: 0.32;
-  }
-
-  .heroContent {
-    max-width: 320px;
-
-    transform: translateY(-8px);
-  }
-
-  .heroTitle {
-    font-size: 2.15rem;
-  }
-
-  .heroDescription {
-    max-width: 305px;
-
-    font-size: 0.82rem;
-
-    line-height: 1.58;
-  }
-
-  .heroMicrocopy {
-    max-width: 280px;
-
-    font-size: 0.72rem;
-  }
-
-  .scrollButton {
-    width: 39px;
-    height: 39px;
+  .primaryCta,
+  .secondaryCta {
+    width: 100%;
   }
 }
-
-/* ================================================= */
-/* REDUCED MOTION                                    */
-/* ================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .heroSection::before {
-    animation: none;
-  }
-
+  .heroContent,
+  .statusOnline,
   .scrollButton {
     animation: none;
-  }
-
-  .heroTitle,
-  .alwiText{
-    transition: none;
   }
 }

@@ -1,36 +1,69 @@
 "use client";
 
 import React from "react";
-import { FiArrowDown } from "react-icons/fi";
-
+import { FiArrowDown, FiArrowRight, FiSend } from "react-icons/fi";
+import FluidBlueBackground from "./FluidBlueBackground";
+import type { SiteSettingsData } from "@/sanity/lib/types";
+import { DEFAULT_SITE_SETTINGS } from "@/sanity/lib/portfolioData";
 import styles from "../styles/HeroSection.module.css";
-//import StatusIndicator from "./StatusIndicator";
 
-const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  settings?: SiteSettingsData;
+}
+
+const HeroSection: React.FC<HeroSectionProps> = ({
+  settings = DEFAULT_SITE_SETTINGS,
+}) => {
   return (
-    <section className={styles.heroSection}>
-      <div className={styles.heroContent}>
-       {/* <StatusIndicator text="Available For Works" isAvailable={true} /> */}
+    <section id="hero" className={styles.heroSection}>
+      <FluidBlueBackground variant="hero" />
 
+      <div className={styles.heroContent}>
+        {/* Headline */}
         <h1 className={styles.heroTitle}>
-          Hello I&apos;m <span className={styles.alwiText}>Alwi</span>
+          <span>{settings.greeting} </span>
+          <span className={styles.nameHighlight}>
+            {settings.nameHighlight}
+            <span className={styles.nameSpark} aria-hidden="true">
+              .
+            </span>
+          </span>
         </h1>
 
-        <p className={styles.heroDescription}>
-          I&apos;m an Information Systems graduate who loves making sure digital products actually work the way they should. I focus on Quality Assurance. Testing, hunting bugs, and making sure every feature is solid before it reaches users. :P
-        </p>
+        {/* Role Focus Line */}
+        {settings.roleBadge && (
+          <p className={styles.roleTagline}>{settings.roleBadge}</p>
+        )}
 
-        <p className={styles.heroMicrocopy}>
-          Glad you&apos;re here — enjoy exploring ^^
-        </p>
+        {/* Personal Intro */}
+        <p className={styles.heroDescription}>{settings.heroDescription}</p>
 
+        {/* Friendly Microcopy */}
+        {settings.heroMicrocopy && (
+          <p className={styles.heroMicrocopy}>{settings.heroMicrocopy}</p>
+        )}
+
+        {/* Primary & Secondary CTAs */}
+        <div className={styles.ctaRow}>
+          <a href="#selected-work" className={styles.primaryCta}>
+            <span>{settings.primaryCtaLabel}</span>
+            <FiArrowRight className={styles.ctaIcon} aria-hidden="true" />
+          </a>
+
+          <a href="#contact" className={styles.secondaryCta}>
+            <FiSend className={styles.ctaIconSecondary} aria-hidden="true" />
+            <span>{settings.secondaryCtaLabel}</span>
+          </a>
+        </div>
+
+        {/* Gentle Scroll Cue */}
         <a
           href="#selected-work"
-          className={styles.scrollIndicator}
+          className={styles.scrollCue}
           aria-label="Scroll to selected work"
         >
           <span className={styles.scrollButton}>
-            <FiArrowDown />
+            <FiArrowDown aria-hidden="true" />
           </span>
         </a>
       </div>
