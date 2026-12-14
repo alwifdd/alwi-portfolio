@@ -70,6 +70,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Stop Android Chrome / iOS Safari from auto-inflating text */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -153,6 +156,19 @@ textarea,
 @media (max-width: 640px) {
   .container {
     width: calc(100% - 32px);
+  }
+}
+
+/* Slightly smaller type scale on phones (all rem-based sizes follow) */
+@media (max-width: 480px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  html {
+    font-size: 14px;
   }
 }
 

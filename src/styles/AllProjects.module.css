@@ -508,3 +508,12 @@
     line-height: 1.6;
   }
 }
+
+
+/* Mobile type scale */
+@media (max-width: 480px) {
+  .title {
+    font-size: clamp(2.1rem, 10vw, 2.5rem);
+    line-height: 1.12;
+  }
+}

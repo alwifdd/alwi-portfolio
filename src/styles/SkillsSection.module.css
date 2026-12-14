@@ -209,3 +209,12 @@
     border-radius: 24px;
   }
 }
+
+
+/* Mobile type scale */
+@media (max-width: 480px) {
+  .title {
+    font-size: clamp(1.8rem, 8.2vw, 2.15rem);
+    line-height: 1.12;
+  }
+}

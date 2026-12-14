@@ -1110,3 +1110,12 @@
     transition: none;
   }
 }
+
+
+/* Mobile type scale */
+@media (max-width: 480px) {
+  .sectionTitle {
+    font-size: clamp(1.8rem, 8.2vw, 2.15rem);
+    line-height: 1.12;
+  }
+}

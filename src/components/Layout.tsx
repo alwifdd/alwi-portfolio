@@ -3,6 +3,7 @@ import React, { ReactNode } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import ScrollToTopButton from "./ScrollToTopButton";
+import DesktopHint from "./DesktopHint";
 import type { SiteSettingsData } from "@/sanity/lib/types";
 import { DEFAULT_SITE_SETTINGS } from "@/sanity/lib/portfolioData";
 
@@ -31,6 +32,7 @@ const Layout: React.FC<LayoutProps> = ({
       <main>{children}</main>
       <Footer settings={settings} />
       <ScrollToTopButton />
+      <DesktopHint />
     </div>
   );
 };
