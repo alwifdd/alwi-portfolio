@@ -79,11 +79,9 @@
 
   overflow-x: auto;
 
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-radius: 999px;
 
   scrollbar-width: none;
@@ -159,11 +157,9 @@
   flex-direction: column;
   padding: 16px 16px 24px;
   border-radius: 30px;
-  background: var(--glass-bg-strong);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   color: inherit;
   text-decoration: none;
   transition:
@@ -359,11 +355,9 @@
 
   color: #6f7680;
 
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-radius: 999px;
 
   font-size: 0.65rem;

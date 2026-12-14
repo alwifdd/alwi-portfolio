@@ -68,9 +68,18 @@
   box-sizing: border-box;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 html {
-  scroll-behavior: smooth;
-  /* Stop Android Chrome / iOS Safari from auto-inflating text */
+  /* Native OS scroll momentum without smooth-scroll lag on route transitions */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
@@ -249,21 +258,38 @@ section[id] {
 }
 
 /* =========================================
-   SUBTLE SCROLL-LINKED REVEAL CHOREOGRAPHY
+   EFFORTLESS, IMPERCEPTIBLE SCROLL REVEAL
 ========================================= */
 .sr-item {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 6px, 0);
   transition:
-    opacity 0.72s var(--ease-out-expo),
-    transform 0.72s var(--ease-out-expo);
+    opacity 0.36s var(--ease-out-expo),
+    transform 0.36s var(--ease-out-expo);
   transition-delay: var(--sr-delay, 0ms);
+}
+
+.sr-item:not(.sr-visible) {
   will-change: opacity, transform;
 }
 
 .sr-item.sr-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: none;
+}
+
+/* Feather-light page transition (opacity only so fixed elements stay anchored) */
+.page-transition-shell {
+  animation: pageSoftFade 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pageSoftFade {
+  from {
+    opacity: 0.01;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Custom WebKit Scrollbar */
@@ -299,6 +325,10 @@ body::-webkit-scrollbar-thumb:hover {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .page-transition-shell {
+    animation: none !important;
   }
 
   .sr-item {

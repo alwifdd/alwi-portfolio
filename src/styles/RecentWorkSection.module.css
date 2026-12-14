@@ -45,16 +45,14 @@
   gap: 44px;
 
   border-radius: 32px;
-  background: var(--glass-bg-strong);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 
   transition:
-    transform 0.38s var(--ease-out-expo),
-    box-shadow 0.38s var(--ease-out-expo),
-    border-color 0.35s ease;
+    transform 0.3s var(--ease-out-expo),
+    box-shadow 0.3s var(--ease-out-expo),
+    border-color 0.3s ease;
 }
 
 .projectRow:hover {

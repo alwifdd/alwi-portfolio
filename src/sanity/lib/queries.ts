@@ -24,6 +24,7 @@ export const siteSettingsQuery = `
     },
     logoText,
     "cvFileUrl": cvFile.asset->url,
+    "cvFileName": coalesce(cvDownloadFileName, cvFile.asset->originalFilename),
     cvExternalUrl,
     cvButtonLabel,
     showSkillsSection,

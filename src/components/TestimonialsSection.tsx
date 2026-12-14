@@ -77,12 +77,14 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
 
   const initialVirtualIndex = isCarousel ? middleSet * baseCount : 0;
 
+  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const [activeVirtualIndex, setActiveVirtualIndex] =
     useState<number>(initialVirtualIndex);
   const [isDragging, setIsDragging] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [isInView, setIsInView] = useState(false);
 
   const dragState = useRef({
     active: false,
@@ -207,9 +209,23 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
     };
   }, []);
 
-  // Gentle auto-advance (like siporto.com), paused on hover/drag/focus & disabled for reduced-motion
   useEffect(() => {
-    if (!isCarousel || isPaused || isDragging) return;
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => setIsInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Gentle auto-advance (like siporto.com), paused when offscreen/hover/drag/focus & disabled for reduced-motion
+  useEffect(() => {
+    if (!isCarousel || !isInView || isPaused || isDragging) return;
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -220,7 +236,14 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
     }, 4200);
 
     return () => window.clearInterval(timer);
-  }, [isCarousel, isPaused, isDragging, activeVirtualIndex, scrollToVirtualIndex]);
+  }, [
+    isCarousel,
+    isInView,
+    isPaused,
+    isDragging,
+    activeVirtualIndex,
+    scrollToVirtualIndex,
+  ]);
 
   // Pointer drag-to-slide handlers (mouse grab & drag)
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -313,6 +336,7 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
 
   return (
     <section
+      ref={sectionRef}
       id="testimonials"
       className={styles.section}
       onMouseEnter={() => setIsPaused(true)}

@@ -53,14 +53,14 @@ const FRAGMENT_SHADER = `
     return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
   }
 
-  // 5-octave soft cloud FBM
+  // 3-octave soft cloud FBM (fast GPU throughput during 120Hz scroll)
   float cloudFbm(vec2 p) {
     float sum = 0.0;
-    float amp = 0.52;
+    float amp = 0.56;
     mat2 rot = mat2(0.84, 0.54, -0.54, 0.84);
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 3; i++) {
       sum += amp * vnoise(p);
-      p = rot * p * 2.04 + vec2(3.7, 1.9);
+      p = rot * p * 2.08 + vec2(3.7, 1.9);
       amp *= 0.5;
     }
     return sum;
@@ -238,6 +238,8 @@ export default function FluidBlueBackground({
     let rafId = 0;
     let isInViewport = true;
     let isTabVisible = !document.hidden;
+    let isActivelyScrolling = false;
+    let lastDrawTime = 0;
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
@@ -247,13 +249,14 @@ export default function FluidBlueBackground({
     const mouseVel = { x: 0, y: 0 };
     let targetActive = 0;
     let currentActive = 0;
+    let containerRect = container.getBoundingClientRect();
 
     const resize = () => {
-      const rect = container.getBoundingClientRect();
-      const maxDpr = window.innerWidth < 768 ? 0.85 : 1.15;
+      containerRect = container.getBoundingClientRect();
+      const maxDpr = window.innerWidth < 768 ? 0.65 : 0.82;
       const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-      const width = Math.max(1, Math.floor(rect.width * dpr));
-      const height = Math.max(1, Math.floor(rect.height * dpr));
+      const width = Math.max(1, Math.floor(containerRect.width * dpr));
+      const height = Math.max(1, Math.floor(containerRect.height * dpr));
 
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
@@ -268,6 +271,7 @@ export default function FluidBlueBackground({
     const startTime = performance.now();
 
     const drawFrame = (now: number) => {
+      lastDrawTime = now;
       const elapsed = (now - startTime) * 0.001;
 
       const prevX = currentMouse.x;
@@ -290,7 +294,13 @@ export default function FluidBlueBackground({
     };
 
     const tick = (now: number) => {
-      drawFrame(now);
+      // Yield GPU frame budget completely while user is actively scrolling
+      if (!isActivelyScrolling) {
+        const minInterval = currentActive > 0.02 ? 16 : 33;
+        if (now - lastDrawTime >= minInterval) {
+          drawFrame(now);
+        }
+      }
       if (isInViewport && isTabVisible && !prefersReducedMotion.matches) {
         rafId = requestAnimationFrame(tick);
       } else {
@@ -316,6 +326,7 @@ export default function FluidBlueBackground({
     };
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (isActivelyScrolling || !isInViewport) return;
       const rect = container.getBoundingClientRect();
       if (
         event.clientY < rect.top - 100 ||
@@ -340,6 +351,15 @@ export default function FluidBlueBackground({
 
     const handlePointerLeave = () => {
       targetActive = 0;
+    };
+
+    let scrollIdleTimer: ReturnType<typeof setTimeout> | null = null;
+    const handleWindowScroll = () => {
+      isActivelyScrolling = true;
+      if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = setTimeout(() => {
+        isActivelyScrolling = false;
+      }, 110);
     };
 
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -377,6 +397,7 @@ export default function FluidBlueBackground({
     window.addEventListener("pointermove", handlePointerMove, {
       passive: true,
     });
+    window.addEventListener("scroll", handleWindowScroll, { passive: true });
     window.addEventListener("blur", handlePointerLeave);
     window.addEventListener("resize", handleResize, { passive: true });
     document.addEventListener("visibilitychange", handleVisibility);
@@ -388,7 +409,9 @@ export default function FluidBlueBackground({
       stopLoop();
       observer.disconnect();
       if (resizeTimer) clearTimeout(resizeTimer);
+      if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
       window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("scroll", handleWindowScroll);
       window.removeEventListener("blur", handlePointerLeave);
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("visibilitychange", handleVisibility);

@@ -11,6 +11,10 @@
   border: none;
   cursor: pointer;
   z-index: 998;
+  background: conic-gradient(
+    var(--electric-blue) var(--scroll-progress, 0%),
+    rgba(14, 165, 233, 0.14) var(--scroll-progress, 0%)
+  );
 
   opacity: 0;
   transform: translateY(16px) scale(0.92);

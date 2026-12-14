@@ -279,7 +279,23 @@ function getFallbackDocumentation(): DocumentationViewItem[] {
 
 interface RawSiteSettings extends Partial<SiteSettingsData> {
   cvFileUrl?: string | null;
+  cvFileName?: string | null;
   cvExternalUrl?: string | null;
+}
+
+export function buildSanityCvDownloadUrl(
+  cvFileUrl?: string | null,
+  cvFileName?: string | null,
+): string | null {
+  if (!cvFileUrl) return null;
+  const rawName = (cvFileName || "CV_Moh_Alwi_Fuad.pdf").trim();
+  const sanitized =
+    rawName.replace(/[^a-zA-Z0-9._ -]/g, "").trim() || "CV_Moh_Alwi_Fuad.pdf";
+  const finalName = sanitized.toLowerCase().endsWith(".pdf")
+    ? sanitized
+    : `${sanitized}.pdf`;
+  const separator = cvFileUrl.includes("?") ? "&" : "?";
+  return `${cvFileUrl}${separator}dl=${encodeURIComponent(finalName)}`;
 }
 
 export const getSiteSettings = cache(async (): Promise<SiteSettingsData> => {
@@ -287,7 +303,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsData> => {
     const raw = await client.fetch<RawSiteSettings | null>(
       siteSettingsQuery,
       {},
-      { next: { revalidate: 60 } },
+      { next: { revalidate: 15 } },
     );
 
     if (!raw) {
@@ -298,13 +314,20 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsData> => {
       ? raw.socialLinks.filter((s) => s.visible !== false && Boolean(s.url))
       : [];
 
+    const sanityCvDownloadUrl = buildSanityCvDownloadUrl(
+      raw.cvFileUrl,
+      raw.cvFileName,
+    );
+
     return {
       ...DEFAULT_SITE_SETTINGS,
       ...Object.fromEntries(
         Object.entries(raw).filter(([, v]) => v !== null && v !== undefined),
       ),
       cvUrl:
-        raw.cvFileUrl || raw.cvExternalUrl || DEFAULT_SITE_SETTINGS.cvUrl,
+        sanityCvDownloadUrl ||
+        raw.cvExternalUrl ||
+        DEFAULT_SITE_SETTINGS.cvUrl,
       heroStats:
         Array.isArray(raw.heroStats) && raw.heroStats.length > 0
           ? raw.heroStats

@@ -9,6 +9,35 @@ interface ScrollRevealProps {
   as?: "div" | "section" | "article";
 }
 
+type RevealCallback = () => void;
+
+let sharedObserver: IntersectionObserver | null = null;
+const observedCallbacks = new WeakMap<Element, RevealCallback>();
+
+function getSharedObserver(): IntersectionObserver {
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const cb = observedCallbacks.get(entry.target);
+            if (cb) {
+              cb();
+              observedCallbacks.delete(entry.target);
+            }
+            sharedObserver?.unobserve(entry.target);
+          }
+        }
+      },
+      {
+        threshold: 0.01,
+        rootMargin: "0px 0px 48px 0px",
+      },
+    );
+  }
+  return sharedObserver;
+}
+
 export default function ScrollReveal({
   children,
   delayMs = 0,
@@ -31,37 +60,26 @@ export default function ScrollReveal({
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -48px 0px",
-      },
-    );
-
+    const observer = getSharedObserver();
+    observedCallbacks.set(node, () => setVisible(true));
     observer.observe(node);
 
     return () => {
-      observer.disconnect();
+      observedCallbacks.delete(node);
+      observer.unobserve(node);
     };
   }, []);
 
   const Tag = as;
+  const subtleDelay = Math.min(delayMs, 50);
 
   return (
     <Tag
       ref={ref as React.RefObject<HTMLDivElement>}
       className={`sr-item ${visible ? "sr-visible" : ""} ${className}`.trim()}
       style={
-        delayMs > 0
-          ? ({ "--sr-delay": `${delayMs}ms` } as React.CSSProperties)
+        subtleDelay > 0
+          ? ({ "--sr-delay": `${subtleDelay}ms` } as React.CSSProperties)
           : undefined
       }
     >

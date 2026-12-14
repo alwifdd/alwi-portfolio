@@ -97,12 +97,10 @@
 
   gap: 48px;
 
-  background: var(--glass-bg-strong);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--glass-border);
   border-radius: 30px;
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 
   text-align: left;
 

@@ -26,47 +26,6 @@
   color: var(--ink-500);
 }
 
-.legendRow {
-  margin: 20px auto 0;
-  width: fit-content;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 16px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(186, 230, 253, 0.72);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--ink-500);
-}
-
-.legendItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.legendCoreDot {
-  color: var(--electric-blue);
-  font-size: 0.8rem;
-  line-height: 1;
-}
-
-.legendStandardDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 1.5px solid rgba(14, 165, 233, 0.35);
-}
-
-.legendDivider {
-  width: 1px;
-  height: 12px;
-  background: rgba(14, 165, 233, 0.2);
-}
-
 .bentoGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -77,19 +36,17 @@
   position: relative;
   padding: 30px 28px;
   border-radius: 28px;
-  background: var(--glass-bg-strong);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
   transition:
-    transform 0.35s var(--ease-out-expo),
-    box-shadow 0.35s var(--ease-out-expo),
-    border-color 0.35s ease;
+    transform 0.3s var(--ease-out-expo),
+    box-shadow 0.3s var(--ease-out-expo),
+    border-color 0.3s ease;
 }
 
 .categoryCard:hover {
@@ -181,12 +138,6 @@
   );
   border-color: rgba(14, 165, 233, 0.36);
   box-shadow: 0 4px 12px -4px rgba(14, 165, 233, 0.18);
-}
-
-.coreSpark {
-  font-size: 0.72rem;
-  line-height: 1;
-  color: var(--electric-blue);
 }
 
 .skillIcon {

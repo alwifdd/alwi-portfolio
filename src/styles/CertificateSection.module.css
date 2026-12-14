@@ -75,11 +75,9 @@
   width: 100%;
   padding: 16px 16px 22px;
   border-radius: 30px;
-  background: var(--glass-bg-strong);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   display: flex;
   flex-direction: column;
   text-align: left;
@@ -87,9 +85,9 @@
   color: inherit;
   cursor: pointer;
   transition:
-    transform 0.38s var(--ease-out-expo),
-    box-shadow 0.38s var(--ease-out-expo),
-    border-color 0.35s ease;
+    transform 0.3s var(--ease-out-expo),
+    box-shadow 0.3s var(--ease-out-expo),
+    border-color 0.3s ease;
 }
 
 .collectionCard:hover,

@@ -46,13 +46,11 @@
   border-radius: 30px;
   background: linear-gradient(
     155deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(240, 249, 255, 0.86) 100%
+    #ffffff 0%,
+    #f4faff 100%
   );
   border: 1px solid rgba(186, 230, 253, 0.72);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 }
 
 .eduTop {
@@ -181,15 +179,13 @@
 .achievementCard {
   padding: 24px 26px;
   border-radius: 24px;
-  background: var(--glass-bg-strong);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   transition:
-    transform 0.3s var(--ease-out-expo),
-    box-shadow 0.3s var(--ease-out-expo),
-    border-color 0.3s ease;
+    transform 0.28s var(--ease-out-expo),
+    box-shadow 0.28s var(--ease-out-expo),
+    border-color 0.28s ease;
 }
 
 .achievementCard:hover {

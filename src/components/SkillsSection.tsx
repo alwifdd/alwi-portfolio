@@ -46,10 +46,6 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
     return null;
   }
 
-  const hasAnyHighlighted = categories.some((c) =>
-    c.skills.some((s) => Boolean(s.highlight)),
-  );
-
   return (
     <section id="skills" className={styles.skillsSection}>
       <div className="container">
@@ -57,22 +53,6 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
           <span className="section-eyebrow">What I Work With</span>
           <h2 className={styles.title}>{heading}</h2>
           {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-
-          {hasAnyHighlighted && (
-            <div className={styles.legendRow} aria-label="Skill badge legend">
-              <span className={styles.legendItem}>
-                <span className={styles.legendCoreDot} aria-hidden="true">
-                  ✦
-                </span>
-                <span>Core Focus</span>
-              </span>
-              <span className={styles.legendDivider} aria-hidden="true" />
-              <span className={styles.legendItem}>
-                <span className={styles.legendStandardDot} aria-hidden="true" />
-                <span>Supporting Tools &amp; Methods</span>
-              </span>
-            </div>
-          )}
         </ScrollReveal>
 
         <div className={styles.bentoGrid}>
@@ -103,15 +83,7 @@ const SkillsSection: React.FC<SkillsSectionProps> = ({
                     className={`${styles.skillPill} ${
                       skill.highlight ? styles.skillPillHighlight : ""
                     }`}
-                    title={
-                      skill.highlight ? "Core Focus / Primary Skill" : undefined
-                    }
                   >
-                    {skill.highlight && (
-                      <span className={styles.coreSpark} aria-hidden="true">
-                        ✦
-                      </span>
-                    )}
                     {skill.iconUrl && (
                       <Image
                         src={skill.iconUrl}

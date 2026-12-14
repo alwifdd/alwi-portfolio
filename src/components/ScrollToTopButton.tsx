@@ -1,45 +1,86 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FiArrowUp } from "react-icons/fi";
 import styles from "../styles/ScrollToTopButton.module.css";
 
 const ScrollToTopButton = () => {
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const visibleRef = useRef(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      setIsVisible(scrollTop > 380);
+    let rafId = 0;
+    let maxScroll = 1;
 
-      const docHeight =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
-      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      setScrollProgress(Math.min(100, Math.max(0, progress)));
+    const updateMaxScroll = () => {
+      maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
     };
 
-    handleScroll();
+    const syncProgress = () => {
+      rafId = 0;
+      const scrollTop = window.scrollY;
+      const nextVisible = scrollTop > 380;
+
+      if (nextVisible !== visibleRef.current) {
+        visibleRef.current = nextVisible;
+        setIsVisible(nextVisible);
+      }
+
+      if (btnRef.current && nextVisible) {
+        const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+        btnRef.current.style.setProperty(
+          "--scroll-progress",
+          `${pct.toFixed(1)}%`,
+        );
+      }
+    };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(syncProgress);
+      }
+    };
+
+    updateMaxScroll();
+    syncProgress();
+
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(updateMaxScroll)
+        : null;
+    ro?.observe(document.documentElement);
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", updateMaxScroll, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", updateMaxScroll);
+    };
   }, []);
 
   const scrollToTop = () => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: prefersReduced ? "auto" : "smooth",
     });
   };
 
   return (
     <button
+      ref={btnRef}
       type="button"
       className={`${styles.scrollToTopBtn} ${isVisible ? styles.visible : ""}`}
       onClick={scrollToTop}
-      style={{
-        background: `conic-gradient(var(--electric-blue) ${scrollProgress}%, rgba(14, 165, 233, 0.14) ${scrollProgress}%)`,
-      }}
       aria-label="Scroll back to top"
     >
       <span className={styles.innerCircle}>
